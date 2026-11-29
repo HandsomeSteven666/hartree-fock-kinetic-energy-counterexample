@@ -1,0 +1,372 @@
+\section{The positive multiplier and a quantitative finite-frequency estimate}
+\label{sec:transform}
+
+This section supplies the transformation and kinetic estimates with all
+normalizations retained.  It also replaces the unquantified asymptotic remainder
+by a finite-frequency bound.  Write
+\[
+ H_\lambda^0=\sum_{i=1}^2\left(-\frac12\Delta_i+
+ \frac12|x_i|^2\right)+\frac{\lambda}{|x_1-x_2|},
+ \qquad q_0[u]=\langle u,H_\lambda^0u\rangle.
+\]
+All states are antisymmetric spin-space states, and all integrals below include
+the finite spin sum.  Their densities are normalized to two.  In one-body
+formulas, $x^{(1)}$ denotes the first Cartesian coordinate of $x$.  The common form
+domain is
+\[
+ \mathcal Q=\left\{u\in H^1((\mathbb R^3)^2;\mathbb C^4):
+   (|x_1|^2+|x_2|^2)^{1/2}u\in L^2\right\}
+\]
+intersected with the antisymmetric subspace.  The Coulomb term is infinitesimally
+form bounded relative to the kinetic term, so this description is unchanged
+when the interaction is included.
+
+Let $j=\mathrm E,\mathrm H$ denote the exact and the full HF variational
+problems.  Write $E_j$, $n_j$, and $T_j$ for their base minimum energy, density,
+and kinetic expectation.  Choose the fixed positive coupling in the range of
+Lemma~\ref{lemma:hf-stability}, in particular $\lambda\leq1/20000$.  The
+noninteracting closed-shell Gaussian is an admissible trial state, and its
+Coulomb expectation is $\sqrt{2/\pi}$.  Consequently
+\[
+ 0<E_{\mathrm E}\leq E_{\mathrm H}
+ \leq3+\lambda\sqrt{2/\pi}<4,
+ \qquad T_j\leq E_j\leq4.
+\]
+The base exact ground state is simple.  Its gap $\Gamma$ to the rest of the
+fermionic spectrum is at least $1/2$: the second free fermionic eigenvalue is
+$4$, the repulsive interaction is nonnegative, and therefore the min--max
+principle gives
+\[
+ \Gamma\geq4-E_{\mathrm E}
+ \geq1-\lambda\sqrt{2/\pi}>\frac12.
+\]
+
+\begin{lemma}[Positive multiplier, including the variational classes]
+\label{lemma:transform}
+Let $b$ be a real Schwartz function with
+$\|b\|_\infty\leq1$ and $\|\nabla b\|_\infty\leq2$.  For an integer
+$k\geq10^{12}$, set
+\[
+ \varepsilon=k^{-1/2},\qquad
+ f_k(x)=1+\varepsilon b(x)\cos(kx^{(1)}),\qquad
+ F_k(x_1,x_2)=f_k(x_1)f_k(x_2),
+\]
+\[
+ v_k(x)=\frac12|x|^2+\frac{\Delta f_k(x)}{2f_k(x)}.
+\]
+Then $v_k$ is smooth, real, bounded below, and confining.  Multiplication by
+$F_k$ maps $\mathcal Q$ bijectively to itself and preserves decomposability.
+On normalized Slater states, the corresponding bijection is
+$z\mapsto F_kz/\|F_kz\|_2$, with inverse
+$\Psi\mapsto F_k^{-1}\Psi/\|F_k^{-1}\Psi\|_2$.
+For every $u\in\mathcal Q$,
+\begin{align}
+ q_k[u]
+ &:=\langle F_ku,H_\lambda[v_k]F_ku\rangle\notag\\
+ &=\frac12\sum_{i=1}^2\int F_k^2|\nabla_i u|^2
+ +\int F_k^2\left(
+       \frac{|x_1|^2+|x_2|^2}{2}
+       +\frac{\lambda}{|x_1-x_2|}\right)|u|^2.
+ \label{eq:weighted-form}
+\end{align}
+If $E_{j,k}$ is the exact or full HF minimum for this potential, and $\Psi_{j,k}$
+is a normalized corresponding minimizer, define
+\[
+ z_{j,k}=
+ \frac{F_k^{-1}\Psi_{j,k}}{\|F_k^{-1}\Psi_{j,k}\|_2}.
+\]
+Then $z_{j,k}$ is normalized in the unweighted space and
+\begin{equation}
+ \Psi_{j,k}=\frac{F_kz_{j,k}}{\|F_kz_{j,k}\|_2},\qquad
+ 0\leq q_0[z_{j,k}]-E_j\leq176\varepsilon.
+ \label{eq:base-energy-excess}
+\end{equation}
+The physical densities satisfy
+\begin{equation}
+ \|n_{\mathrm E,k}-n_{\mathrm E}\|_1\leq130k^{-1/4},\qquad
+ \|n_{\mathrm H,k}-n_{\mathrm H}\|_1\leq700k^{-1/4}.
+ \label{eq:quantitative-density}
+\end{equation}
+In particular, no separate compactness assumption or unproved density
+convergence rate is needed in the kinetic estimate below.
+\end{lemma}
+
+\begin{proof}
+For each fixed $k$, the function $f_k$ is positive, bounded, and has bounded
+inverse and bounded derivatives.  Its difference from one is Schwartz.
+The same statements, with bounds that may depend on $k$, imply that
+$\Delta f_k/f_k$ is Schwartz.  Thus the added potential is bounded and tends
+to zero at infinity.  Multiplication by $F_k$ and its inverse preserves $H^1$
+and the harmonic moment condition.  This proves the domain and confinement
+claims; no bound uniform in $k$ on the derivatives of these multipliers is
+asserted or used.
+
+For compactly supported smooth test functions, integration by parts gives
+the one-coordinate identity
+\[
+ \int\left\{\frac12|\nabla(f_ku)|^2
+       +\frac{\Delta f_k}{2f_k}|f_ku|^2\right\}
+ =\frac12\int f_k^2|\nabla u|^2.
+\]
+The cross term from the first summand cancels the cross term from integrating
+$f_k\Delta f_k|u|^2/2$ by parts.  Applying this in each particle coordinate
+and retaining the multiplication potentials yields
+\eqref{eq:weighted-form}.  Smooth compact test functions are a form core;
+the fixed-$k$ multiplier bounds and the Coulomb form bound extend the
+identity to $\mathcal Q$.
+
+The product $F_k$ is invariant under particle interchange and independent
+of spin.  If $u=\varphi_1\wedge\varphi_2$, then
+\[
+ F_ku=(f_k\varphi_1)\wedge(f_k\varphi_2).
+\]
+The two multiplied orbitals remain linearly independent because $f_k$ is
+invertible.  Their positive Gram matrix can be used to orthonormalize the
+occupied frame.  Conversely, division of both occupied orbitals by $f_k$
+gives a determinant.  Thus the transformation is a bijection of the full
+Slater variational class, including general spinors.
+
+Put
+\[
+ m=(1-\varepsilon)^4,\qquad M=(1+\varepsilon)^4,
+ \qquad R=\frac{M}{m}.
+\]
+Nonnegativity of all terms of the base form gives
+\[
+ m q_0[u]\leq q_k[u]\leq Mq_0[u],\qquad
+ m\|u\|_2^2\leq\|F_ku\|_2^2\leq M\|u\|_2^2.
+\]
+The transformed variational quotients are
+$q_k[u]/\|F_ku\|_2^2$, not $q_k[u]/\|u\|_2^2$.
+Using a base minimizer as a trial state, and using the lower quotient bound
+at a transformed minimizer, gives
+\[
+ E_{j,k}\leq R E_j,\qquad
+ q_0[z_{j,k}]\leq R E_{j,k}\leq R^2 E_j.
+\]
+For $0\leq s\leq1/16$, let
+$r(s)=((1+s)/(1-s))^8$.  Its derivative obeys the elementary rational bound
+\[
+ r'(s)=\frac{16r(s)}{1-s^2}
+ \leq\frac{4096}{255}\left(\frac{17}{15}\right)^8<44.
+\]
+Since $R^2=r(\varepsilon)$, the mean-value theorem implies
+\[
+ R^2-1\leq44\varepsilon,
+ \qquad q_0[z_{j,k}]-E_j\leq44E_j\varepsilon
+ \leq176\varepsilon.
+\]
+These estimates also show existence of the minimizing states by the direct
+method.  In the weighted problem a minimizing sequence has bounded ordinary
+gradient norm and bounded harmonic moment, since the weights have fixed
+positive upper and lower bounds.  Compact embedding gives a strongly
+$L^2$-convergent subsequence.  For HF, take weighted orthonormal occupied
+frames; strong convergence preserves their weighted Gram matrix and hence
+their determinant normalization.  Weak lower semicontinuity handles the
+gradient and harmonic terms.  The nonnegative Coulomb term is lower
+semicontinuous by Fatou on a further almost-everywhere convergent subsequence.
+This proves attainment in both variational classes.
+
+For a normalized unweighted state $z$, set $\alpha=\|F_kz\|_2$.
+Both $F_k$ and $\alpha$ lie between $(1-\varepsilon)^2$ and
+$(1+\varepsilon)^2$.  Therefore
+\begin{equation}
+ \left\|\frac{F_kz}{\|F_kz\|_2}-z\right\|_2
+ \leq\left(\frac{1+\varepsilon}{1-\varepsilon}\right)^2-1
+ =\frac{4\varepsilon}{(1-\varepsilon)^2}
+ \leq5\varepsilon.
+ \label{eq:multiplier-state-distance}
+\end{equation}
+For normalized two-electron states, the density estimate
+\begin{equation}
+ \|n_u-n_z\|_1\leq4\|u-z\|_2
+ \label{eq:pure-state-density-distance}
+\end{equation}
+follows by taking the marginal of $|u|^2-|z|^2$ and applying
+Cauchy--Schwarz.  Consequently the physical density differs from the
+density of $z_{j,k}$ by at most $20\varepsilon$.
+
+For the exact problem, set
+$\delta=q_0[z_{\mathrm E,k}]-E_{\mathrm E}$.
+The base spectral gap and an optimal constant phase give
+\[
+ \inf_{\theta\in\mathbb R}
+ \|z_{\mathrm E,k}-e^{i\theta}\Psi_{\mathrm E,0}\|_2^2
+ \leq\frac{2\delta}{\Gamma}\leq4\delta.
+\]
+Hence
+\[
+ \|n_{\mathrm E,k}-n_{\mathrm E}\|_1
+ \leq8\sqrt{176\varepsilon}+20\varepsilon
+ \leq130\sqrt\varepsilon.
+\]
+For HF, $z_{\mathrm H,k}$ is itself an unweighted normalized determinant.
+For $k\geq10^{12}$ its excess is at most
+$176\cdot10^{-6}<1/200$.  The near-minimizer estimate proved in
+Lemma~\ref{lemma:hf-stability} therefore applies:
+\[
+ \|n_{z_{\mathrm H,k}}-n_{\mathrm H}\|_1
+ \leq32\sqrt2\,
+       \sqrt{q_0[z_{\mathrm H,k}]-E_{\mathrm H}}.
+\]
+Together with \eqref{eq:multiplier-state-distance} this gives
+\[
+ \|n_{\mathrm H,k}-n_{\mathrm H}\|_1
+ \leq32\sqrt{352\varepsilon}+20\varepsilon
+ \leq700\sqrt\varepsilon.
+\]
+Since $\sqrt\varepsilon=k^{-1/4}$, these are the stated bounds.  Finally,
+$|f_k^2-1|\leq2\varepsilon+\varepsilon^2<1/20$, so the weighted uniqueness
+and symmetry statements of Lemma~\ref{lemma:hf-stability} apply as well.
+\end{proof}
+
+\begin{lemma}[Quantitative kinetic amplification]
+\label{lemma:kinetic}
+Under the assumptions of Lemma~\ref{lemma:transform}, for
+$j=\mathrm E,\mathrm H$ and every integer $k\geq10^{12}$,
+\begin{equation}
+ \left|\frac{T_{j,k}}{k}-\frac14\int b(x)^2n_j(x)\,dx\right|
+ \leq1000k^{-1/4}.
+ \label{eq:kinetic-quantitative}
+\end{equation}
+In particular, if
+\[
+ A=\int b^2(n_{\mathrm H}-n_{\mathrm E})>0,
+\]
+then every integer satisfying
+\begin{equation}
+ k\geq\max\left\{10^{12},\left(\frac{16000}{A}\right)^4\right\}
+ \label{eq:finite-k-threshold}
+\end{equation}
+has the strict comparison
+\[
+ T_{\mathrm H,k}-T_{\mathrm E,k}\geq\frac{Ak}{8}>0.
+\]
+\end{lemma}
+
+\begin{proof}
+Write a normalized physical minimizing state as $\Psi_{j,k}=F_ku_{j,k}$,
+where $\|F_ku_{j,k}\|_2=1$.  Expanding the physical kinetic form, without
+using the cancellation in the total-energy identity, gives
+\[
+ T_{j,k}=A_{j,k}+B_{j,k}+C_{j,k},
+\]
+\[
+ A_{j,k}=\frac12\sum_i\int F_k^2|\nabla_i u_{j,k}|^2,
+ \qquad
+ B_{j,k}=\frac12\int|\nabla\log f_k|^2n_{j,k}.
+\]
+The harmonic multiplication term and the Coulomb term in the weighted
+form \eqref{eq:weighted-form} are nonnegative; no pointwise positivity
+of the physical external potential $v_k$ is asserted. Consequently
+\[
+ 0\leq A_{j,k}\leq E_{j,k}\leq R E_j\leq8,
+\]
+where $R\leq(17/15)^4<2$.  Cauchy--Schwarz bounds the cross term by
+\[
+ |C_{j,k}|\leq2\sqrt{A_{j,k}B_{j,k}}.
+\]
+Using $\|b\|_\infty\leq1$ and $\|\nabla b\|_\infty\leq2$,
+\[
+ |\nabla f_k|\leq\sqrt{k}+2k^{-1/2},\qquad
+ \frac{B_{j,k}}{k}
+ \leq\frac{(1+2/k)^2}{(1-\varepsilon)^2}\leq18.
+\]
+Thus
+\begin{equation}
+ |C_{j,k}|\leq24\sqrt{k}.
+ \label{eq:cross-term-bound}
+\end{equation}
+
+To control the leading term, compute
+\[
+ \frac{|\nabla\log f_k|^2}{k}
+ =\frac{b^2\sin^2(kx^{(1)})
+  -2k^{-1}b\,\partial_1b\sin(kx^{(1)})\cos(kx^{(1)})
+  +k^{-2}|\nabla b|^2\cos^2(kx^{(1)})}{f_k^2}.
+\]
+For $\varepsilon\leq1/16$,
+$f_k^{-2}\leq2$ and $|f_k^{-2}-1|\leq3\varepsilon$.
+It follows that
+\begin{equation}
+ \left\|k^{-1}|\nabla\log f_k|^2-b^2\sin^2(kx^{(1)})\right\|_\infty
+ \leq3\varepsilon+\frac8k+\frac8{k^2}.
+ \label{eq:gradient-remainder-bound}
+\end{equation}
+
+The base densities belong to $W^{1,1}(\mathbb R^3)$.  Indeed, for a
+normalized $N$-particle state of finite kinetic energy,
+\[
+ \|\partial_1n\|_1\leq2\sqrt{2NT}.
+\]
+For $N=2$ and $T_j\leq4$, the product rule therefore gives
+\[
+ J_j:=\|\partial_1(b^2n_j)\|_1
+ \leq2\|b\|_\infty\|\partial_1b\|_\infty\|n_j\|_1
+    +\|b\|_\infty^2\|\partial_1n_j\|_1
+ \leq8+4\sqrt{T_j}\leq16.
+\]
+Since $b^2n_j$ and its indicated derivative are integrable, distributional
+integration by parts, or equivalently its Fourier-transform identity,
+implies
+\[
+ \left|\int b^2n_j\cos(2kx^{(1)})\right|
+ \leq\frac{J_j}{2k}.
+\]
+Consequently
+\begin{equation}
+ \left|\frac12\int b^2n_j\sin^2(kx^{(1)})
+       -\frac14\int b^2n_j\right|
+ \leq\frac{J_j}{8k}\leq\frac2k.
+ \label{eq:fourier-average-bound}
+\end{equation}
+This estimate applies to a fixed base density.  The replacement of the
+varying physical density is separately controlled by
+\[
+ \frac12\left|\int b^2\sin^2(kx^{(1)})(n_{j,k}-n_j)\right|
+ \leq\frac12\|n_{j,k}-n_j\|_1.
+\]
+Thus no averaging assertion about an uncontrolled sequence of varying
+densities is used.
+
+Combining the slow term, \eqref{eq:cross-term-bound},
+\eqref{eq:gradient-remainder-bound}, and \eqref{eq:fourier-average-bound},
+and using $\int n_{j,k}=2$, yields
+\begin{align*}
+ \left|\frac{T_{j,k}}k-\frac14\int b^2n_j\right|
+ &\leq\frac12\|n_{j,k}-n_j\|_1
+       +27k^{-1/2}+\frac{18}k+\frac8{k^2}.
+\end{align*}
+The density bounds of Lemma~\ref{lemma:transform} bound the right side by
+$403k^{-1/4}$ for HF and by $118k^{-1/4}$ for the exact state.
+The larger common constant $1000$ gives
+\eqref{eq:kinetic-quantitative} with room in each elementary estimate.
+Subtracting the two estimates gives
+\[
+ \frac{T_{\mathrm H,k}-T_{\mathrm E,k}}k
+ \geq\frac A4-2000k^{-1/4}.
+\]
+Condition \eqref{eq:finite-k-threshold} makes the error at most $A/8$,
+which proves the final strict inequality.
+\end{proof}
+
+\begin{remark}[Canonical Schwartz envelopes]
+The two envelopes used in the construction,
+\[
+ b_{t,0}(x)=e^{-t|x|^2/2},\qquad
+ b_{t,1}(x)=\sqrt{et}\,x^{(1)}e^{-t|x|^2/2},\qquad0<t\leq1,
+\]
+meet the hypotheses above.  Both have sup norm at most one.  For the first,
+$\|\nabla b_{t,0}\|_\infty=\sqrt{t/e}$.  For the second, setting
+$y=\sqrt t\,x$ gives
+\[
+ |\nabla b_{t,1}(x)|^2
+ =et\,e^{-|y|^2}\bigl(1+y_1^2(|y|^2-2)\bigr)
+ \leq et.
+\]
+For $|y|^2\leq2$ the bracket is at most one; for $|y|^2\geq2$ the
+product is at most $(|y|^2-1)^2e^{-|y|^2}\leq4e^{-3}<1$.
+Thus $\|\nabla b_{t,1}\|_\infty=\sqrt{et}<2$.
+Compact support is unnecessary: Schwartz decay suffices for the form
+identity, the confining perturbation, and every Fourier estimate above.
+\end{remark}

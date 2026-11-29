@@ -1,0 +1,234 @@
+\clearpage
+\section{Adversarial audit of the complete construction}
+\label{sec:adversarial-audit}
+
+\paragraph{Verdict and method.}
+The second manuscript was reread with the aim of finding a counterexample
+to one of its lemmas, an invalid change of variational class, a missing
+normalization, a domain failure, or an assumption excluded by the original
+question. The complete chain and its three main component arguments were
+rederived. No fatal gap or loss of a constant sufficient to invalidate
+Theorem~\ref{thm:main} was found. This is the outcome of this mathematical
+review, not a formal proof-assistant certificate or an external peer-review
+decision. Version 3 incorporates the specific precision repairs described
+below; its theorem and parameter bounds are unchanged.
+
+\subsection{Findings and repairs}
+
+\paragraph{Index versus coupling.}
+The earlier countable-family remark literally said that every sufficiently
+large index $j$ lies below a small positive threshold. The quantity that
+lies below the threshold is $\lambda_j=2^{-j-16}$, not $j$. The sentence
+has been corrected. The proof and the actual quantifiers already used
+the decreasing couplings.
+
+\paragraph{The full implicit-function variable.}
+The previous continuity argument explicitly controlled $\phi_\lambda$ in
+$Q$, while the implicit-function theorem uses the pair
+$(\phi_\lambda,\mu_\lambda)$. The identity
+\[
+ \mu_\lambda=q_h[\phi_\lambda]
+      +\lambda D(\phi_\lambda^2,\phi_\lambda^2)
+\]
+now explicitly proves continuity of the second component. This completes
+the stated neighborhood identification without an implicit extra step.
+
+\paragraph{Unbounded-observable derivative and strict gap.}
+The moment derivative is now justified by two-sided difference quotients
+of a fixed-minimizer trial bound. No derivative of an unbounded moment
+observable or frequency-dependent orbital is needed. The nonproduct
+argument is replaced by the stronger bounded-right-side contradiction
+\[
+ \frac{\lambda}{|x-y|}
+ =E-2\mu+\lambda J_\phi(x)+\lambda J_\phi(y),
+ \qquad J_\phi\in L^\infty.
+\]
+This also makes the almost-everywhere and operator-domain points explicit.
+
+\paragraph{Symmetry and nonmagnetism.}
+Spatial symmetries are specified as one-particle unitaries with the
+appropriate two-particle invariance; they therefore preserve the Slater
+class. An arbitrary many-body spectral unitary is not intended. Physical
+symmetry preservation is deduced directly from uniqueness of the physical
+projector, so commutation of a symmetry with the multiplier is unnecessary.
+Complex-conjugation invariance and the rank-one spatial projector give
+a real orbital and zero orbital current, in addition to the previously
+proved zero spin polarization.
+
+\paragraph{Normalization, positivity, and chart notation.}
+Multiplication by $F_k$ preserves decomposability; the normalized map is
+$z\mapsto F_kz/\|F_kz\|_2$. Both directions of this normalized map are
+now stated. The nonnegative terms in the energy estimate are explicitly
+identified as the harmonic and Coulomb terms in the weighted form; the
+physical potential $v_k$ need not be pointwise nonnegative. The reference
+occupied space is explicitly identified with $\mathbb C^2$ before adding
+the frame and the graph map.
+
+\subsection{Attack 1: could an unseen global HF minimum escape the chart?}
+
+The localization estimate applies to every determinant of energy no greater
+than the trial-state bound, whether or not it solves any Euler equation:
+\[
+ L(P)\leq5\lambda,\qquad
+ t(P)\leq 2L(P),\qquad
+ \|X\|_B^2\leq\frac{L(P)}{1-t(P)}.
+\]
+At $\lambda\leq1/20000$, this puts all global minimizers strictly inside
+the common ball with squared radius $1/40$. A distant spin-polarized or
+complex-spinor competitor cannot be a global minimizer and evade this
+bound. No SCF convergence or Aufbau rule is used.
+
+The noncommuting-matrix step in the free Hessian was checked separately.
+In particular,
+\[
+ NS'NS'N
+ =N^{1/2}\bigl(N^{1/2}S'N^{1/2}\bigr)^2N^{1/2}\geq0.
+\]
+The lower bound for $\operatorname{Tr}(NC)$ and the trace estimate involving
+$N^2$ do not assume that $N$ and $C$ commute. The derivative estimates for
+$(I+X^*X)^{-1/2}$ use matrix resolvents, rather than scalar differentiation
+of eigenvalues. Together the independently recomputed bounds give
+\[
+ D^2F_0\geq\frac{59}{42}\|Y\|_B^2,
+ \qquad |D^2W|\leq8100\|Y\|_B^2,
+\]
+and hence the positive curvature $4199/4200$. The attempted escape through
+complex or spin-mixing directions fails because those directions are
+included in the real Hilbert space of complex graph maps.
+
+\subsection{Attack 2: could analytic continuation follow the wrong branch?}
+
+The continuation is only of the restricted Hartree minimum. Its density
+functional is strictly convex for every positive coupling; its positive
+orbital is unique. On the real tangent space the linearized Euler operator
+is coercive in the full oscillator form norm:
+\[
+ \|u\|_Q^2
+ \leq
+ \left(1+\frac{\mu+1}{g_\lambda}\right)
+ \langle u,(h+\lambda J_\phi-\mu)u\rangle,
+ \qquad u\perp\phi.
+\]
+The additional Coulomb term in the linearization is nonnegative. Thus
+Lax--Milgram gives an inverse in $Q\to Q^*$ on the tangent space, and
+normalization and the multiplier variable handle the remaining direction.
+Strong $Q\times\mathbb R$ continuity identifies this local branch with
+the global restricted minimizer. This excludes the suspected branch-switch
+gap. The proof never analytically continues the full HF minimum through
+a possible strong-coupling symmetry-breaking transition.
+
+For the exact problem, scalar positivity gives a simple spatial ground
+state. It is symmetric under particle exchange, and the spin singlet is
+the only compatible spin factor in the lowest fermionic eigenspace.
+There is no hidden spin degeneracy obstructing local energy analyticity.
+
+The real-analytic identity theorem is applied on the connected interval
+$(0,\infty)$, using local analyticity at each finite point. It does not
+assume that a single Taylor series at zero converges for all couplings.
+Analyticity through zero is used only afterward to exclude accumulating
+zeros of the nonzero function $M$ near zero. The Gaussian upper bound
+$C(\lambda)\leq C_0\lambda^{2/3}$ contradicts the putative identity
+$C(\lambda)=c\lambda^2$ without requiring information on unrestricted
+HF at strong coupling.
+
+\subsection{Attack 3: could the multiplier hide a sign or domain error?}
+
+An independent operator factorization verifies the crucial sign. For
+each fixed finite $k$, let
+\[
+ a_k=\nabla\log f_k,\qquad Q_k=\nabla-a_k.
+\]
+On smooth compact test functions,
+\[
+ Q_k^*Q_k=-\Delta+\operatorname{div}a_k+|a_k|^2
+          =-\Delta+\frac{\Delta f_k}{f_k}.
+\]
+Therefore the plus sign in $\Delta f_k/(2f_k)$ is correct, and
+\[
+ H_\lambda[v_k]
+ =\frac12\sum_{i=1}^2Q_{k,i}^*Q_{k,i}
+   +\frac{|x_1|^2+|x_2|^2}{2}
+   +\frac{\lambda}{|x_1-x_2|}.
+\]
+Moreover, $Q_{k,i}(F_ku)=F_k\nabla_i u$, reproducing the weighted form.
+Deep negative portions of the physical potential therefore do not create
+an unaccounted negative-energy branch.
+
+For the stated Schwartz multipliers, $a_k$ and $\Delta f_k/f_k$ are bounded
+for every fixed $k$. The factorization extends to the common closed form
+domain; the displayed multiplication-potential integral is finite there.
+No bound uniform in $k$ on these derivatives is asserted. Merely bounding
+$f_k$, $f_k^{-1}$, and $\nabla f_k$ for a different, more general
+multiplier would not by itself justify treating $\Delta f_k/f_k$ as an
+ordinary bounded potential. The actual construction has the needed
+second-derivative regularity.
+
+The denominator $\|F_ku\|_2^2$ is retained in both variational classes.
+Gram orthonormalization changes a nonzero determinant only by a scalar,
+and the inverse multiplier is well defined. Thus neither normalization
+nor the use of unrestricted complex spinors changes the variational set.
+
+\subsection{Attack 4: could a changing density defeat oscillatory averaging?}
+
+It would be invalid to apply a fixed-function oscillatory limit directly
+to an arbitrary sequence $n_{a,k}$. The proof instead first controls
+\[
+ q_0[z_{a,k}]-E_a\leq176k^{-1/2}
+\]
+and then obtains the separate density estimates with coefficients $130$
+and $700$. These are valid at every $k\geq10^{12}$, because
+$176\cdot10^{-6}<1/200$, the threshold for the HF stability lemma.
+
+After replacing $n_{a,k}$ by the fixed base density, the actual averaging
+error is bounded by the integrable derivative of $b^2n_a$:
+\[
+ \|\partial_1(b^2n_a)\|_1\leq16,
+ \qquad
+ \left|\int b^2n_a\cos(2kx^{(1)})\right|\leq\frac8k.
+\]
+The density replacement, the slow kinetic term, the cross term, and the
+gradient expansion yield
+\[
+ \left|\frac{T_{a,k}}k-\frac14\int b^2n_a\right|
+ \leq\frac12\|n_{a,k}-n_a\|_1
+       +27k^{-1/2}+\frac{18}k+\frac8{k^2}.
+\]
+The resulting constants $403$ and $118$ are both below the common $1000$
+used in the theorem. Thus the varying-density attack does not expose an
+uncontrolled limit. Large kinetic energy is compatible with $L^1$ density
+closeness because this norm does not control derivatives and the potentials
+themselves vary with $k$.
+
+\subsection{Attack 5: finite parameters, dilation, and the target problem}
+
+The order of parameter choices is essential and is respected: first fix a
+valid positive coupling, then fix an envelope with $A>0$, then choose an
+integer $k$ above the displayed finite threshold. The envelope may depend
+on the coupling, and the frequency may depend on both. No uniform lower
+bound on $A$ over all seeds is claimed.
+
+Subtracting the two kinetic estimates loses at most $2000k^{-1/4}$.
+The condition $k\geq(16000/A)^4$ makes that loss at most $A/8$, leaving
+the strict margin $Ak/8$. Direct conjugation by the six-dimensional
+unitary dilation with amplitude $\lambda^{-3}$ gives a further factor
+$\lambda^{-2}$ in kinetic expectations. The harmonic coefficient in the
+standard-coupling potential is accordingly $1/(2\lambda^4)$. The powers
+and inequality direction are unchanged by this check.
+
+The source question \cite{CLB} assumes real-space continuum dynamics,
+Coulomb electron repulsion, spin-unpolarized nonmagnetic states, and no
+spontaneous symmetry breaking. The smooth real scalar construction and
+the global uniqueness and real-orbital conclusions meet these assumptions.
+Prescribed anisotropy of an external potential is not spontaneous symmetry
+breaking of its minimizer. The paper separately identifies the external
+nuclear-Coulomb subclass as the case of greatest practical interest; this
+construction does not belong to that subclass.
+
+\paragraph{What this audit does not establish.}
+No particular tuple $(j,m,\sigma,k)$ is interval-certified here. The result
+remains an analytical existence theorem in an explicit countable family.
+The audit does not establish a physically realized molecular example,
+novelty or publication priority, external acceptance, or a proof-assistant
+verification. The symbolic script verifies selected identities and
+constant comparisons only. None of these unclaimed certifications is used
+as a premise of the existence theorem.

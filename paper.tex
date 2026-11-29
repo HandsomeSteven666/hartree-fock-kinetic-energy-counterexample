@@ -1,0 +1,339 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\ifdefined\pdfmapfile
+ \pdfmapfile{+lm.map}
+ \pdfmapfile{+symbols.map}
+\fi
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=28mm,headheight=14pt]{geometry}
+\usepackage{booktabs,longtable,array}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\hypersetup{colorlinks=true,linkcolor=blue!40!black,citecolor=blue!40!black,urlcolor=blue!40!black,
+ pdftitle={A symmetry-preserving counterexample construction for the Hartree--Fock kinetic-energy comparison},
+ pdfauthor={Research proof manuscript}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Hartree--Fock kinetic energy}
+\fancyhead[R]{\small Analytical manuscript with audit, v3}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\title{A symmetry-preserving counterexample construction\newline for the Hartree--Fock kinetic-energy comparison}
+\author{Research proof manuscript}
+\date{30 November 2026\quad Version 3}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give an analytical existence construction of smooth, in fact real-analytic,
+confining local external potentials for two electrons with the usual
+three-dimensional repulsive Coulomb interaction, for which the unique global
+Hartree--Fock minimizing projector is a spin singlet and preserves every spatial
+symmetry of the Hamiltonian, yet has strictly greater kinetic energy than the
+exact ground state. The construction combines a positive-multiplier identity,
+an explicit uniform weak-coupling uniqueness estimate, and an analyticity and
+scaling argument forcing a density mismatch at every sufficiently weak positive
+coupling. Two elementary Gaussian envelope families replace an unspecified
+test function. A quantitative error estimate replaces the previous asymptotic
+remainder and gives a finite-parameter inequality. The potentials form a
+countable explicitly specified family, although this manuscript does not select
+and interval-certify one particular numerical tuple of indices.
+\end{abstract}
+
+\paragraph{Scope and status.}
+This manuscript concerns arbitrary local confining external potentials. It
+does not prove or disprove the comparison when the external potential is
+restricted to a finite sum of positive-nucleus Coulomb attractions. It records
+a newly derived analytical proof, not a claim of prior publication or external
+peer review. The mathematical steps below have been re-audited, and all
+constants used in the finite-parameter estimate are displayed. No numerical
+diagonalization, finite basis approximation, or formal proof assistant is used
+as a premise of the theorem.
+
+\setcounter{tocdepth}{1}
+\begingroup
+\small
+\setlength{\parskip}{0pt}
+\tableofcontents
+\endgroup
+\newpage
+
+\section{Statement, variational classes, and explicit family}
+\label{sec:statement}
+For two spin-$1/2$ electrons, let
+\begin{equation}
+ H_\lambda[v]= -\frac12(\Delta_1+\Delta_2)
+       +v(x_1)+v(x_2)+\frac{\lambda}{|x_1-x_2|},\qquad \lambda>0,
+ \label{eq:hamiltonian}
+\end{equation}
+on $\bigwedge^2 L^2(\mathbb R^3;\mathbb C^2)$. We write $T$ for
+$-\tfrac12(\Delta_1+\Delta_2)$, and take its quadratic-form expectation when
+referring to kinetic energy. $E_\lambda[v]$ is the exact variational minimum.
+$E_{\mathrm{HF},\lambda}[v]$ is the minimum over \emph{all} normalized single
+Slater determinants of general complex spin orbitals. Thus globality is not
+restricted to a prescribed spin ansatz or a chosen SCF branch. Densities are
+spin summed and integrate to two.
+Spatial symmetries in this manuscript are one-particle spatial unitaries
+whose exterior-square action preserves the Hamiltonian, including the
+usual geometrical symmetries. They preserve the Slater variational class.
+
+The original real-space question and its exclusion of spontaneous symmetry
+breaking are described in \cite{CLB}. Its conclusion distinguishes arbitrary
+local external potentials from the practically important nuclear-Coulomb
+subclass. Reference \cite{Seven} provides further context. Those references do
+not supply the counterexample argument presented here. Related atomic
+closed-shell uniqueness results appear in \cite{GH}; the weighted confining
+uniqueness estimate needed in this manuscript is proved directly below.
+
+Set, for nonnegative integers $j,m$,
+\begin{equation}
+ \lambda_j=2^{-j-16},\qquad t_m=2^{-m},
+ \label{eq:dyadics}
+\end{equation}
+and define two envelopes, with $e$ denoting Euler's number and $x^{(1)}$
+the first Cartesian component of the one-particle position $x$,
+\begin{equation}
+ b_{t,0}(x)=e^{-t|x|^2/2},\qquad
+ b_{t,1}(x)=\sqrt{et}\,x^{(1)}e^{-t|x|^2/2}.
+ \label{eq:envelopes-main}
+\end{equation}
+For $\sigma\in\{0,1\}$ and a positive integer $k$, put
+\begin{align}
+ f_{m,\sigma,k}(x)&=1+k^{-1/2}b_{t_m,\sigma}(x)\cos(kx^{(1)}),\label{eq:f-main}\\
+ g_{j,m,\sigma,k}(y)&=f_{m,\sigma,k}(y/\lambda_j),\nonumber\\
+ \widetilde v_{j,m,\sigma,k}(y)
+   &=\frac{|y|^2}{2\lambda_j^4}
+       +\frac{\Delta_y g_{j,m,\sigma,k}(y)}{2g_{j,m,\sigma,k}(y)}.
+ \label{eq:potential-main}
+\end{align}
+For $k\geq10^{12}$ the denominators are everywhere positive. Each potential
+is real analytic on $\mathbb R^3$, is bounded below, is confining, and differs
+from its quadratic leading term by a Schwartz function.
+
+\begin{theorem}[Countable-family existence and finite-parameter bound]
+\label{thm:main}
+There exist finite integers $j,m,k$ and $\sigma\in\{0,1\}$ for which
+$H_1[\widetilde v_{j,m,\sigma,k}]$ has a unique exact ground state and a unique
+global HF minimizing projector. The latter is a closed-shell spin singlet and
+is invariant under every spatial symmetry of the Hamiltonian. Its spatial
+orbital can be chosen real, so the spin density and orbital current both
+vanish. Nevertheless,
+\begin{equation}
+ T_{\mathrm{HF}}>T_{\mathrm{exact}}.
+ \label{eq:main-reversal}
+\end{equation}
+More precisely, let $n_{\mathrm{HF},\lambda}$ and $n_{E,\lambda}$ be the base
+densities for the unit-frequency harmonic potential $v_0(x)=|x|^2/2$. For every
+sufficiently large $j$, one of the two choices of $\sigma$ satisfies
+\begin{equation}
+ A_{j,m,\sigma}:=\int b_{t_m,\sigma}^2
+       (n_{\mathrm{HF},\lambda_j}-n_{E,\lambda_j})>0
+ \label{eq:A-main}
+\end{equation}
+for every sufficiently large $m$. For any such $j,m,\sigma$, every integer
+\begin{equation}
+ k\geq\max\left\{10^{12},\left(\frac{16000}{A_{j,m,\sigma}}\right)^4\right\}
+ \label{eq:k-main}
+\end{equation}
+obeys
+\begin{equation}
+ T_{\mathrm{HF}}-T_{\mathrm{exact}}
+       \geq \frac{A_{j,m,\sigma}k}{8\lambda_j^2}>0
+ \label{eq:quantitative-main}
+\end{equation}
+for the standard unit-coupling Hamiltonian with potential
+\eqref{eq:potential-main}.
+\end{theorem}
+
+The existence proof specifies a countable elementary family and proves that
+it contains counterexamples. It does not assert that a named small value of
+$j$ or $m$ has already been numerically certified. The positivity condition
+\eqref{eq:A-main} is proved to hold for some finite indices in
+Lemma~\ref{lemma:envelopes}; it is not retained as an unproved assumption of
+the existence theorem.
+
+\paragraph{Dependency order.}
+Section~\ref{sec:global-hf} proves global HF uniqueness, including a stability
+bound, uniformly for all multipliers used here. Section~\ref{sec:seed} proves
+the seed density mismatch and selects the two explicit envelope families.
+Section~\ref{sec:transform} proves the exact transformation and the quantitative
+kinetic bound. Section~\ref{sec:assembly} assembles the theorem and removes
+the auxiliary coupling by dilation.
+
+\input{global_hf.tex}
+\input{seed.tex}
+\input{transform.tex}
+
+\section{Assembly of the theorem and unit-coupling scaling}
+\label{sec:assembly}
+Choose $j$ sufficiently large that the nonzero-moment conclusion of
+Lemma~\ref{lemma:seed} holds at $\lambda=\lambda_j$. Since
+$\lambda_j\leq2^{-16}<1/20000$, the global HF lemma applies. Hence the restricted
+base density in the seed lemma is precisely the density of the unrestricted
+global HF minimum.
+
+Use Lemma~\ref{lemma:envelopes} to choose $\sigma$ and then a finite $m$ with
+$A=A_{j,m,\sigma}>0$. Both envelope families satisfy
+$\|b\|_\infty\leq1$ and $\|\nabla b\|_\infty\leq2$. Define $f=f_{m,\sigma,k}$
+and the auxiliary-coupling potential
+\begin{equation}
+ v_k(x)=\frac{|x|^2}{2}+\frac{\Delta_x f(x)}{2f(x)}.
+\end{equation}
+The kinetic estimate of Lemma~\ref{lemma:kinetic} gives
+\begin{align}
+ \frac{T_{\mathrm{HF},k}-T_{E,k}}{k}
+   &\geq \frac A4-2000k^{-1/4}\\
+   &\geq\frac A8>0
+\end{align}
+whenever \eqref{eq:k-main} holds. The quantitative HF lemma proves that the
+deformed minimizing projector is globally unique and spin restricted. All
+these assertions apply for each fixed finite integer $k$ meeting that bound.
+
+To restore unit Coulomb coefficient, set $y=\lambda x$ and
+\begin{equation}
+ \widetilde v_k(y)=\lambda^{-2}v_k(y/\lambda).
+\end{equation}
+For the unitary map $(U\Psi)(y_1,y_2)=\lambda^{-3}
+\Psi(y_1/\lambda,y_2/\lambda)$ one has
+\begin{equation}
+ U H_\lambda[v_k] U^{-1}=\lambda^2 H_1[\widetilde v_k],
+ \qquad U T_x U^{-1}=\lambda^2 T_y.
+\end{equation}
+This is exactly \eqref{eq:potential-main}, since
+$\Delta_y(f(y/\lambda))=\lambda^{-2}(\Delta_x f)(y/\lambda)$.
+Dilation is a bijection on the entire Slater variational set, so it preserves
+global minimization and uniqueness. It also preserves the sign of the kinetic
+comparison, with
+\begin{equation}
+ \widetilde T_{\mathrm{HF},k}-\widetilde T_{E,k}
+   =\lambda^{-2}(T_{\mathrm{HF},k}-T_{E,k})
+   \geq\frac{Ak}{8\lambda^2}>0.
+\end{equation}
+The exact scalar ground state is positive and simple for each deformed
+confining potential. It is symmetric under particle exchange and, combined
+with the spin singlet, is the unique fermionic ground state. Uniqueness of
+both minima implies preservation of all actual spatial symmetries. This
+proves Theorem~\ref{thm:main}.
+
+\section{Assumptions, scope, and audit record}
+\label{sec:audit}
+\subsection{Assumptions of the mathematical model}
+The result uses two nonrelativistic spin-$1/2$ electrons in three-dimensional
+real space, the ordinary kinetic quadratic form, spin-independent real local
+external potentials, repulsive Coulomb interaction, and unrestricted minimization
+over all single Slater determinants. The example potentials satisfy smoothness,
+real analyticity, boundedness below, and quadratic confinement. The Hamiltonians
+are defined by their closed semibounded forms. No finite-basis truncation,
+small-density-error conjecture, or assumption about monotonicity of correlation
+energy is made.
+
+The analytic continuation used in the seed argument concerns the \emph{restricted}
+two-electron Hartree functional. Full HF equality with that branch is used only
+where the separate explicit weak-coupling lemma proves it. No analytic
+continuation through a full-HF symmetry-breaking transition is assumed.
+
+\subsection{Material changes from the first draft}
+The complete proof replaces the preliminary argument by strong form-norm
+continuity of restricted minimizers, explicit global-HF constants and the
+threshold $1/20000$, a nonzero seed moment throughout a weak positive
+interval, two specified Gaussian envelopes, and a uniform
+$1000k^{-1/4}$ kinetic remainder. These supply the dyadic candidate family,
+the finite-$k$ condition \eqref{eq:k-main}, and the positive lower bound
+\eqref{eq:quantitative-main}.
+
+\subsection{Changes made in the adversarial review}
+Version 3 states continuity of the complete implicit-function variable,
+justifies the moment derivative by two-sided variational bounds, replaces
+the strict-gap argument by a bounded-potential contradiction, and makes
+the real-orbital/nonmagnetic conclusion explicit. It also clarifies
+normalized Slater maps, physical symmetry transfer, the nonnegative
+terms in the weighted form, and the distinction between an index and
+its coupling. The theorem and all finite-parameter bounds are unchanged.
+The attempted attacks, findings, and repairs are recorded in
+Appendix~\ref{sec:adversarial-audit}.
+
+\subsection{What the numerical and symbolic checks establish}
+The accompanying script checks selected exact algebraic identities and rational
+constant comparisons, including the positive-multiplier sign, matrix-normalization
+integrals used in the Hessian estimate, and the exact solvable harmonic-state
+calculation below. These checks are reproducible supplements. They do not
+replace the functional-analytic proofs, certify a numerical seed tuple, or
+constitute a formal verification of the complete theorem.
+
+\subsection{External-potential boundary}
+The construction does not belong to the subclass
+\begin{equation}
+ v(x)=-\sum_{A=1}^{L}\frac{Z_A}{|x-R_A|},\qquad Z_A>0.
+\end{equation}
+Thus it must not be described as a counterexample molecule consisting of a
+finite collection of fixed positive nuclei. It proves the existence claim in
+the broader local-potential setting specified in Theorem~\ref{thm:main}.
+The cited literature is used to identify the target and its scope. No
+claim of novelty or publication priority follows from this manuscript's
+literature checks.
+
+\appendix
+\section{Independent solvable-state check of density mismatch}
+This appendix is not used as a premise in the main theorem. It provides an
+independent algebraic check of the phenomenon used in the seed lemma.
+For $v(x)=|x|^2/8$ and unit coupling, the positive spatial function
+\begin{equation}
+ \Psi(x,y)=C e^{-(|x|^2+|y|^2)/4}\left(1+\frac{|x-y|}{2}\right)
+\end{equation}
+satisfies $H_1[v]\Psi=2\Psi$. In the center and relative coordinates
+$R=(x+y)/2$, $r=|x-y|$, the center oscillator has energy $3/4$ and the radial
+relative factor $e^{-r^2/8}(1+r/2)$ has energy $5/4$. Positivity identifies the
+ground state.
+
+Integrating one electron gives $n(r)=C_1e^{-r^2/2}P(r)$, now with $r=|x|$, where
+\begin{equation}
+ P(r)=\frac{r^2}{4}+\frac74+\left(r+\frac1r\right)
+       \operatorname{erf}\left(\frac r{\sqrt2}\right)
+       +\sqrt{\frac2\pi}e^{-r^2/2}.
+\end{equation}
+If this were an RHF density, its positive orbital would be $u=\sqrt{n/2}$.
+Newton's theorem gives $J_u(r)=1/r$ up to an exponentially small remainder.
+The putative Hartree eigenvalue residual has asymptotic expansion
+\begin{equation}
+ \frac{(-\Delta/2+r^2/8+J_u)u}{u}
+   =\frac54-\frac1{2r^2}+\frac4{r^3}-\frac{10}{r^4}+O(r^{-5}).
+\end{equation}
+It is not constant, so this exact density cannot be the RHF density. This
+argument makes no claim about unrestricted HF stability at this particular
+solvable point; the main proof handles global stability at weak coupling.
+
+\input{adversarial_audit.tex}
+
+\begin{thebibliography}{9}
+\bibitem{CLB}
+S. Crisostomo, M. Levy, and K. Burke,
+\emph{Can the Hartree--Fock kinetic energy exceed the exact kinetic energy?},
+J. Chem. Phys. \textbf{157}, 154106 (2022),
+\href{https://doi.org/10.1063/5.0105684}{doi:10.1063/5.0105684}.
+\href{https://arxiv.org/abs/2206.11372}{arXiv:2206.11372v4}, revision 22 February 2023.
+\bibitem{Seven}
+S. Crisostomo et al., \emph{Seven useful questions in density functional theory},
+Lett. Math. Phys. \textbf{113}, 42 (2023),
+\href{https://doi.org/10.1007/s11005-023-01665-z}{doi:10.1007/s11005-023-01665-z}.
+\bibitem{GH}
+M. Griesemer and F. Hantsch,
+\emph{Unique Solutions to Hartree--Fock Equations for Closed Shell Atoms},
+Arch. Ration. Mech. Anal. (2011),
+\href{https://doi.org/10.1007/s00205-011-0464-5}{doi:10.1007/s00205-011-0464-5}.
+\href{https://arxiv.org/abs/1012.5179}{arXiv:1012.5179}.
+\end{thebibliography}
+\end{document}

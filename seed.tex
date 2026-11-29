@@ -1,0 +1,405 @@
+\section{A weak-coupling seed and explicit Gaussian envelopes}
+\label{sec:seed}
+
+Throughout this section the spatial one-particle operator and the two-particle
+Hamiltonian are
+\[
+ h=-\frac12\Delta+\frac12|x|^2,
+ \qquad
+ H_\lambda=h_1+h_2+\frac{\lambda}{|x_1-x_2|},
+ \qquad \lambda\geq0.
+\]
+We write
+\[
+ D(a,b)=\iint_{\mathbb R^3\times\mathbb R^3}
+             \frac{a(x)b(y)}{|x-y|}\,dx\,dy
+\]
+whenever the integral is defined, with its continuous extension to the usual
+Coulomb form domain.  In this section the orbitals and the arguments of this
+bilinear form can be taken real.  Let
+\[
+ Q=H^1(\mathbb R^3)\cap L^2(\mathbb R^3,|x|^2dx),
+ \qquad
+ q_h[u]=\frac12\int\bigl(|\nabla u|^2+|x|^2|u|^2\bigr)\,dx.
+\]
+The form norm on $Q$ is $\bigl(\|u\|_2^2+q_h[u]\bigr)^{1/2}$.
+
+Denote the exact ground energy by $E(\lambda)$.  The scalar spatial ground
+state of $H_\lambda$ is simple, strictly positive, and symmetric under
+particle exchange.  Multiplying it by the spin singlet gives the physical
+two-electron fermionic ground state.  Define the closed-shell restricted
+Hartree--Fock energy by
+\begin{equation}\label{eq:seed-rhf-energy}
+ R(\lambda)=\inf_{\substack{\phi\in Q\\\|\phi\|_2=1}}
+ \left\{2q_h[\phi]+\lambda D(|\phi|^2,|\phi|^2)\right\}.
+\end{equation}
+The notation $R$ is used for this restricted variational problem at every
+coupling.  In particular, no identification with the unrestricted global
+Hartree--Fock minimum is made at strong coupling.
+
+\begin{lemma}[Density mismatch throughout a sufficiently weak interval]
+\label{lemma:seed}
+For each $\lambda\geq0$, the minimum in
+\eqref{eq:seed-rhf-energy} has a unique positive normalized orbital
+$\phi_\lambda$.  Let $n_R^\lambda=2\phi_\lambda^2$ and let $n_E^\lambda$
+be the spin-summed exact density, normalized to two particles.  The
+densities are radial and have finite second moments.
+
+Put
+\[
+ C(\lambda)=R(\lambda)-E(\lambda),
+ \qquad
+ M(\lambda)=\int |x|^2\bigl(n_R^\lambda(x)-n_E^\lambda(x)\bigr)\,dx.
+\]
+There is an $\eta>0$ such that $M(\lambda)\ne0$ for every
+$0<\lambda<\eta$.  The sign of $M$ is constant on this interval.
+Furthermore, $C$ and $M$ are real analytic at every nonnegative coupling
+(with a local analytic extension at zero), and
+\begin{equation}\label{eq:seed-moment-identity}
+ M(\lambda)=C(\lambda)-\frac{\lambda}{2}C'(\lambda).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\textit{Existence and uniqueness of the restricted orbital.}
+Taking the absolute value of an orbital preserves its norm and density
+and does not increase its kinetic energy.  Thus a minimizing sequence
+can be chosen nonnegative.  Its harmonic form norm is bounded by a fixed
+trial-state energy.  The embedding $Q\hookrightarrow L^2$ is compact:
+Rellich compactness applies on bounded sets, and the second-moment bound
+controls the tails.  A subsequence therefore converges weakly in $Q$ and
+strongly in $L^2$.  Its $L^6$ norms are bounded, so interpolation gives
+strong convergence in $L^{12/5}$.
+
+The Hardy--Littlewood--Sobolev inequality and Holder's inequality give
+\begin{equation}\label{eq:seed-quartic-bound}
+ |D(ab,cd)|\leq C_1
+ \|a\|_{12/5}\|b\|_{12/5}\|c\|_{12/5}\|d\|_{12/5}.
+\end{equation}
+Consequently the Coulomb quartic converges along this subsequence.
+Weak lower semicontinuity of the harmonic form proves existence of a
+normalized minimizer.
+
+For a nonnegative orbital write $\rho=\phi^2$.  The restricted problem is
+equivalently
+\begin{equation}\label{eq:seed-density-functional}
+ R(\lambda)=\inf_{\substack{\rho\geq0\\\int\rho=1}}
+ \left\{\int|\nabla\sqrt\rho|^2
+       +\int|x|^2\rho
+       +\lambda D(\rho,\rho)\right\},
+\end{equation}
+where finite energy is understood.  The Fisher-information term is
+convex in $\rho$, by the pointwise Cauchy--Schwarz inequality applied to
+$|\nabla\rho|^2/\rho$ and then by lower-semicontinuous extension.  Its
+finite-energy domain is consequently convex.  For distinct admissible
+densities $\rho_0,\rho_1$ and $0<t<1$,
+\[
+ \begin{split}
+ D((1-t)\rho_0+t\rho_1,(1-t)\rho_0+t\rho_1)
+  ={}&(1-t)D(\rho_0,\rho_0)+tD(\rho_1,\rho_1)\\
+     &-t(1-t)D(\rho_0-\rho_1,\rho_0-\rho_1).
+ \end{split}
+\]
+The last Coulomb quadratic is strictly positive for a nonzero real
+density difference.  For example, if
+$V_a=|\cdot|^{-1}*a$, its positivity is the identity
+$D(a,a)=(4\pi)^{-1}\int|\nabla V_a|^2$, obtained by approximation from
+smooth densities.  Hence \eqref{eq:seed-density-functional} is strictly
+convex for $\lambda>0$ and its minimizing density is unique.  At zero
+coupling uniqueness follows from the simple harmonic-oscillator ground
+state.
+
+The Euler equation for a nonnegative minimizer is
+\begin{equation}\label{eq:seed-hartree-euler}
+ (h+\lambda J_{\phi_\lambda})\phi_\lambda
+       =\mu_\lambda\phi_\lambda,
+ \qquad
+ J_\phi(x)=\int\frac{|\phi(y)|^2}{|x-y|}\,dy.
+\end{equation}
+Translated Hardy and Cauchy--Schwarz inequalities imply
+\[
+ \|J_\phi\|_\infty
+       \leq2\|\phi\|_2\|\nabla\phi\|_2.
+\]
+Thus the scalar Hartree operator is a bounded perturbation of the
+confining oscillator.  Its heat semigroup is positivity improving.
+The nonnegative eigenfunction in \eqref{eq:seed-hartree-euler} is
+strictly positive and belongs to its simple lowest eigenvalue.  This
+also proves uniqueness of the positive normalized orbital.  A complex
+minimizing orbital differs only by a constant phase, since equality in
+the diamagnetic inequality on a strictly positive density forces a
+constant phase.
+
+\textit{Continuity in the harmonic form norm.}
+Suppose $\lambda_j\to\lambda_0\geq0$, and let $\phi_j$ be the positive
+normalized restricted minimizers.  The trial orbital $\phi_{\lambda_0}$
+gives a uniform energy bound.  The preceding compactness and interpolation
+argument provides subsequences converging strongly in $L^2$ and
+$L^{12/5}$.  The upper bound from that trial orbital, lower
+semicontinuity, and uniqueness of the minimizing density identify every
+limit with $\phi_{\lambda_0}$ and show $R(\lambda_j)\to R(\lambda_0)$.
+The Coulomb energies converge by \eqref{eq:seed-quartic-bound}, so
+\[
+ q_h[\phi_j]
+  =\frac12\bigl(R(\lambda_j)
+           -\lambda_jD(\phi_j^2,\phi_j^2)\bigr)
+  \longrightarrow q_h[\phi_{\lambda_0}].
+\]
+Weak convergence in the Hilbert space $Q$ and convergence of its norms
+therefore imply strong $Q$ convergence.  This argument applies to every
+subsequence, and proves continuity of the minimizer in $Q$.
+Taking the inner product of the Euler equation with the normalized orbital
+also gives
+\[
+ \mu_\lambda=q_h[\phi_\lambda]
+      +\lambda D(\phi_\lambda^2,\phi_\lambda^2).
+\]
+Thus $\mu_\lambda$ is continuous as well, and the complete pair
+$(\phi_\lambda,\mu_\lambda)$ is continuous in $Q\times\mathbb R$.
+
+\textit{Analyticity of the restricted branch.}
+For a fixed $\lambda\geq0$, abbreviate $\phi=\phi_\lambda$,
+$\mu=\mu_\lambda$, and
+\[
+ B=h+\lambda J_\phi-\mu.
+\]
+The scalar Hartree ground state is simple and its spectrum is discrete.
+There is consequently a gap $g_\lambda>0$ such that
+\[
+ \langle u,Bu\rangle\geq g_\lambda\|u\|_2^2
+ \quad\text{for real }u\in Q,\quad\langle u,\phi\rangle=0.
+\]
+Since $J_\phi\geq0$ and $\mu>0$, it also follows that
+\begin{equation}\label{eq:seed-hessian-coercivity}
+ q_h[u]\leq
+ \left(1+\frac{\mu}{g_\lambda}\right)\langle u,Bu\rangle
+ \quad (u\perp\phi).
+\end{equation}
+The constrained real Hessian of the restricted functional is
+\[
+ 4\langle u,Bu\rangle+8\lambda D(\phi u,\phi u).
+\]
+The second term is nonnegative by Coulomb positivity, so this Hessian
+is coercive on the tangent subspace of $Q$.
+
+Consider the real Euler map
+\[
+ G(\lambda,\phi,\mu)
+  =\bigl(h\phi+\lambda J_\phi\phi-\mu\phi,
+               \|\phi\|_2^2-1\bigr)
+ \colon\mathbb R\times Q\times\mathbb R\longrightarrow Q^*\times\mathbb R.
+\]
+The Coulomb term is a continuous cubic polynomial between these spaces,
+by \eqref{eq:seed-quartic-bound}; hence $G$ is real analytic.  Its
+derivative in the last two variables at a minimizer is
+\[
+ (u,a)\longmapsto
+ \left(Bu+2\lambda\bigl(|\cdot|^{-1}*(\phi u)\bigr)\phi-a\phi,
+                 2\langle\phi,u\rangle\right).
+\]
+This map is invertible.  The normalization component determines the
+component of $u$ parallel to $\phi$.  After that component is subtracted,
+the tangent equation has a unique solution by
+\eqref{eq:seed-hessian-coercivity} and Lax--Milgram.  The remaining
+normal component of the first equation determines $a$.  These solutions
+depend boundedly on the data.
+
+The analytic implicit-function theorem gives an analytic local
+stationary branch.  The continuity of the full pair
+$(\phi_\lambda,\mu_\lambda)$ proved above places nearby global restricted
+minimizers in its local uniqueness neighborhood and hence on this branch.
+Uniqueness patches these branches, proving real analyticity of
+$\phi_\lambda$ and $R(\lambda)$ at every nonnegative coupling.  At zero,
+the same argument applies using the noninteracting gap and supplies a
+local analytic extension through zero.  Only the restricted branch is
+continued in this argument.
+
+\textit{Exact analyticity and a strictly positive gap.}
+In relative coordinates, Hardy's inequality implies, for every
+$\epsilon>0$, a finite $K_\epsilon$ with
+\[
+ \int\frac{|\Psi(x_1,x_2)|^2}{|x_1-x_2|}
+ \leq\epsilon\sum_{i=1}^2\|\nabla_i\Psi\|_2^2
+       +K_\epsilon\|\Psi\|_2^2.
+\]
+Thus $H_\lambda$ is an analytic family of closed quadratic forms with
+a common domain.  Confinement gives compact resolvent; positivity
+improvement gives a simple strictly positive scalar ground state.
+Analytic perturbation theory therefore gives local real analyticity of
+$E(\lambda)$ at every nonnegative coupling.  Exchange symmetry of the
+positive ground state identifies it with the physical singlet ground
+state, as noted above.
+
+For $\lambda>0$, one has $C(\lambda)>0$.  Otherwise an attained
+restricted minimum would also be the exact ground state and its spatial
+wavefunction would be $\phi(x)\phi(y)$.  Boundedness of $J_\phi$ and the
+weak Hartree equation imply $\phi\in D(h)$ with
+$h\phi=(\mu-\lambda J_\phi)\phi$.  Hardy's inequality also puts the
+Coulomb multiplication of the product in $L^2$, so the product eigenvalue
+equation is a valid almost-everywhere identity.  Dividing it by this
+positive product and using the Hartree equation gives
+\[
+ \frac{\lambda}{|x-y|}
+ =E(\lambda)-2\mu+\lambda J_\phi(x)+\lambda J_\phi(y).
+\]
+The right side is bounded, whereas the left side is unbounded on
+positive-measure neighborhoods of the diagonal.  This is impossible.
+Hence the correlation gap is strictly positive.
+
+\textit{Scaling and the moment identity.}
+For an oscillator frequency $\omega>0$, replace the external potential
+by $\omega^2|x|^2/2$ and denote the corresponding gap by
+$C(\omega,\lambda)$.  The coordinate change $z=\sqrt\omega x$ gives
+\[
+ C(\omega,\lambda)
+       =\omega C\left(\frac{\lambda}{\sqrt\omega}\right).
+\]
+The moment derivative can be justified without differentiating an
+unbounded observable or a frequency-dependent orbital.  Let
+$\mathcal F(\omega,\lambda)$ denote either the exact or the restricted
+minimum, and let $I_\mathcal F(\lambda)$ be the total second moment of
+its minimizer at $\omega=1$.  The same scaling proves differentiability
+of $\mathcal F$ in $\omega$.  The fixed minimizer at $\omega=1$ is an
+admissible trial state at every positive frequency, so
+\[
+ \mathcal F(\omega,\lambda)
+ \leq \mathcal F(1,\lambda)
+       +\frac{\omega^2-1}{2}I_\mathcal F(\lambda).
+\]
+Difference quotients from above and below $1$, with the inequality
+reversed when dividing by a negative denominator, force
+$\partial_\omega\mathcal F(1,\lambda)=I_\mathcal F(\lambda)$.
+Taking the difference between the two variational problems gives
+\eqref{eq:seed-moment-identity}.  Finite second moments follow from the
+form domain.  Uniqueness and rotational invariance imply that both
+densities are radial.
+
+\textit{The moment difference cannot vanish on a weak interval.}
+If $M$ vanished on an interval $(0,a)$, then
+\eqref{eq:seed-moment-identity} would imply $C(\lambda)=c\lambda^2$
+there.  Strict positivity gives $c>0$.  The real-analytic identity
+theorem would then extend this relation to all $\lambda>0$.
+
+On the other hand, take a fixed normalized Gaussian $\phi$ and scale
+it to $\phi_L(x)=L^{-3/2}\phi(x/L)$.  Its restricted trial energy is
+\[
+ a_0L^{-2}+a_1L^2+\lambda a_2L^{-1},
+\]
+for finite positive constants $a_0,a_1,a_2$.  Choosing
+$L=\lambda^{1/3}$ for $\lambda\geq1$, and using $E(\lambda)\geq0$,
+gives
+\[
+ 0<C(\lambda)\leq R(\lambda)\leq A\lambda^{2/3}.
+\]
+This contradicts $C=c\lambda^2$.  Thus $M$ is not identically zero near
+zero.  It is real analytic through zero, so its zero at zero is isolated
+and its sign is fixed on a sufficiently short positive interval.
+This proves the lemma.
+
+For clarity, the common noninteracting state also gives
+$C(0)=C'(0)=0$: the two first-order derivatives are the same Coulomb
+expectation.  In the Taylor expansion of
+$M=C-\lambda C'/2$ the quadratic term cancels as well.  Its first
+nonzero term therefore has some finite order at least three.  No value
+or sign of that coefficient is needed in the proof.
+\end{proof}
+
+\begin{lemma}[Two explicit bounded Gaussian envelopes]
+\label{lemma:envelopes}
+Fix a coupling for which $M(\lambda)\ne0$, and put
+$d_\lambda=n_R^\lambda-n_E^\lambda$.  For $0<t\leq1$ define
+\[
+ b_{t,0}(x)=e^{-t|x|^2/2},
+ \qquad
+ b_{t,1}(x)=\sqrt{et}\,x^{(1)}e^{-t|x|^2/2}.
+\]
+Both functions are real analytic Schwartz functions and satisfy
+\[
+ \|b_{t,\sigma}\|_\infty\leq1,
+ \qquad
+ \|\nabla b_{t,\sigma}\|_\infty\leq2
+ \qquad (\sigma\in\{0,1\}).
+\]
+Writing
+\[
+ A_\sigma(t,\lambda)
+       =\int b_{t,\sigma}(x)^2d_\lambda(x)\,dx,
+\]
+one has
+\[
+ A_0(t,\lambda)=-tM(\lambda)+o(t),
+ \qquad
+ A_1(t,\lambda)=\frac{et}{3}M(\lambda)+o(t)
+ \quad(t\downarrow0).
+\]
+Consequently $A_0(t,\lambda)>0$ for all sufficiently small $t$ when
+$M(\lambda)<0$, and $A_1(t,\lambda)>0$ for all sufficiently small $t$
+when $M(\lambda)>0$.
+\end{lemma}
+
+\begin{proof}
+The norm bound for $b_{t,0}$ is immediate.  The bound for $b_{t,1}$
+follows from
+\[
+ \sup_{x\in\mathbb R^3}(x^{(1)})^2e^{-t|x|^2}=\frac1{et}.
+\]
+For the first gradient,
+\[
+ \|\nabla b_{t,0}\|_\infty=\sqrt{t/e}\leq1.
+\]
+For the second, set $y=\sqrt t\,x$, $s=|y|^2$, and $z=y_1^2$.
+Then $0\leq z\leq s$ and
+\[
+ |\nabla b_{t,1}(x)|^2
+       =et\,e^{-s}\bigl(1+z(s-2)\bigr).
+\]
+For $0\leq s\leq2$, the factor after $et$ is at most one.  For
+$s\geq2$ it is at most $(s-1)^2e^{-s}$, whose maximum on that interval
+is $4e^{-3}<1$.  Thus
+$\|\nabla b_{t,1}\|_\infty\leq\sqrt{et}\leq\sqrt e<2$.
+
+The density difference has zero integral and an absolutely integrable
+second moment.  Therefore
+\[
+ \frac{A_0(t,\lambda)}t
+       =\int\frac{e^{-t|x|^2}-1}{t}\,d_\lambda(x)\,dx
+       \longrightarrow-M(\lambda),
+\]
+by dominated convergence, using
+$|(e^{-t|x|^2}-1)/t|\leq|x|^2$.
+Radiality of $d_\lambda$ similarly gives
+\[
+ \frac{A_1(t,\lambda)}{et}
+       =\int (x^{(1)})^2e^{-t|x|^2}d_\lambda(x)\,dx
+       =\frac13\int |x|^2e^{-t|x|^2}d_\lambda(x)\,dx
+       \longrightarrow\frac{M(\lambda)}3.
+\]
+The strict-sign conclusions follow from these nonzero limits.
+\end{proof}
+
+\begin{remark}[A fixed countable seed family]
+Choose the explicitly specified parameters
+\[
+ \lambda_j=2^{-j-16},\qquad t_m=2^{-m},
+ \qquad j,m\in\mathbb Z_{\geq0},\quad\sigma\in\{0,1\}.
+\]
+For any independently imposed positive weak-coupling threshold, the
+coupling $\lambda_j$ lies below that threshold and also below the
+constant $\eta$ from Lemma~\ref{lemma:seed} for every sufficiently large
+$j$.  The sign of $M(\lambda_j)$
+is then fixed, so one fixed choice of $\sigma$ works for all such $j$.
+For each such $j$, Lemma~\ref{lemma:envelopes} guarantees positivity
+of $A_\sigma(t_m,\lambda_j)$ for all sufficiently large $m$.
+This gives a countable family with explicitly written envelopes and
+couplings; it does not assert a numerically certified value of the
+first successful indices.
+
+The use of Schwartz envelopes is compatible with the positive-multiplier
+construction.  For each fixed finite oscillation index, the multiplier
+minus one is Schwartz.  If the multiplier is bounded away from zero,
+its Laplacian divided by itself is also Schwartz.  Thus the external
+potential remains a harmonic trap plus a smooth bounded decaying
+perturbation, and all form-domain and integration-by-parts arguments
+remain valid.  These particular potentials are real analytic on
+$\mathbb R^3$.
+\end{remark}

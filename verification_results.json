@@ -1,0 +1,77 @@
+{
+  "scope": "Selected exact algebra and rational constants; not a formal theorem certificate.",
+  "check_count": 14,
+  "checks": [
+    {
+      "name": "Positive-multiplier sign",
+      "status": "passed",
+      "detail": "The one-coordinate form difference is the total derivative (f f' u^2)'/2."
+    },
+    {
+      "name": "Positive operator factorization",
+      "status": "passed",
+      "detail": "Q-adjoint Q = -d^2/dx^2 + f-double-prime/f for Q = d/dx - f-prime/f."
+    },
+    {
+      "name": "Inverse-square-root derivative integrals",
+      "status": "passed",
+      "detail": "The resolvent-integral coefficients are exactly 1/2 and 3/8."
+    },
+    {
+      "name": "Weighted Coulomb quartic constant",
+      "status": "passed",
+      "detail": "H^2*2 = 168/19 < 9, so the quartic constant may be taken below 3."
+    },
+    {
+      "name": "Weighted one-body gap",
+      "status": "passed",
+      "detail": "The min-max lower gap exceeds 1/2 for weights in [19/20,21/20]."
+    },
+    {
+      "name": "Coulomb frame Hessian constant",
+      "status": "passed",
+      "detail": "The four-slot second-derivative bound is exactly 8100."
+    },
+    {
+      "name": "Uniform HF curvature",
+      "status": "passed",
+      "detail": "The remaining graph curvature is at least 4199/4200 > 1/2."
+    },
+    {
+      "name": "Approximate-minimizer chart radius",
+      "status": "passed",
+      "detail": "The approximate-minimizer graph radius squared is at most 21/2000 < 1/40."
+    },
+    {
+      "name": "Rayleigh-quotient perturbation constant",
+      "status": "passed",
+      "detail": "The endpoint derivative of ((1+epsilon)/(1-epsilon))^8 is strictly below 44."
+    },
+    {
+      "name": "Small-coupling seed range",
+      "status": "passed",
+      "detail": "Every lambda_j=2^(-j-16), j>=0, is below the uniform coupling threshold."
+    },
+    {
+      "name": "Finite-frequency stability range",
+      "status": "passed",
+      "detail": "For k>=10^12, the base near-minimizer energy error is below 1/200."
+    },
+    {
+      "name": "Conservative kinetic constants",
+      "status": "passed",
+      "detail": "The derived HF and exact normalized-error constants are 403 and 118, both below 1000."
+    },
+    {
+      "name": "Solvable relative-coordinate eigenfunction",
+      "status": "passed",
+      "detail": "The relative-coordinate energy is 5/4; adding center energy 3/4 gives 2."
+    },
+    {
+      "name": "Solvable-density Hartree residual",
+      "status": "passed",
+      "detail": "The residual is 5/4 - 1/(2r^2) + 4/r^3 - 10/r^4 + O(r^-5), hence nonconstant."
+    }
+  ],
+  "all_passed": true
+}

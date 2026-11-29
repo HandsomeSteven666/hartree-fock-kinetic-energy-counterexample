@@ -1,0 +1,407 @@
+\section{Uniform uniqueness of the full Hartree--Fock minimum}
+\label{sec:global-hf}
+
+This section treats arbitrary complex two-component spin orbitals. In particular,
+no restricted-spin constraint is imposed in the minimization. All estimates below
+are independent of derivatives of the weight.
+
+Let $w$ be a smooth positive scalar function on $\mathbb R^3$ such that
+\begin{equation}
+ \frac{19}{20}\leq w(x)\leq\frac{21}{20}.
+ \label{eq:weight-window}
+\end{equation}
+Write $d\mu_w=w(x)\,dx$ and set
+\begin{align}
+ \mathcal H_w&=L^2(\mathbb R^3,d\mu_w;\mathbb C^2),\\
+ \mathcal Q&=H^1(\mathbb R^3;\mathbb C^2)
+       \cap L^2(\mathbb R^3,|x|^2dx;\mathbb C^2),\\
+ q_w[u]&=\int\left(\frac12|\nabla u|^2+
+                  \frac12|x|^2|u|^2\right)d\mu_w,\\
+ \|u\|_{Q_w}^2&=q_w[u]+\|u\|_w^2.
+\end{align}
+The vector-valued form is the direct sum of two copies of the scalar form. Let
+$A_w$ denote its associated operator, with the spin identity understood.
+
+For spinors $a,b,c,d\in\mathcal Q$, define the four-slot Coulomb form
+\begin{equation}
+ \mathcal D_w(a,b;c,d)=
+ \iint\frac{(a(x)^*b(x))(c(y)^*d(y))}{|x-y|}
+                      \,d\mu_w(x)d\mu_w(y).
+ \label{eq:weighted-coulomb-four}
+\end{equation}
+If $U=(u_1,u_2)$ is an orthonormal frame in $\mathcal H_w$, its Coulomb
+expectation and HF energy are
+\begin{align}
+ W_w(U)&=\frac12\sum_{i,j=1}^2
+ \left\{\mathcal D_w(u_i,u_i;u_j,u_j)
+       -\mathcal D_w(u_i,u_j;u_j,u_i)\right\},
+ \label{eq:weighted-hf-interaction}\\
+ \mathcal E_{w,\lambda}(U)&=q_w[u_1]+q_w[u_2]+\lambda W_w(U).
+ \label{eq:weighted-hf-energy}
+\end{align}
+These quantities depend only on the rank-two occupied projector $P=UU^*$.
+Moreover, $W_w(U)\geq0$, since it is the expectation of the positive
+multiplication operator $|x_1-x_2|^{-1}$ in the normalized Slater state
+$u_1\wedge u_2$ in the weighted two-particle space.
+
+\begin{lemma}[Uniform global HF uniqueness]\label{lemma:global-hf}
+Suppose \eqref{eq:weight-window} holds and
+\begin{equation}
+ 0<\lambda\leq\lambda_0:=\frac1{20000}.
+ \label{eq:explicit-lambda0}
+\end{equation}
+Then \eqref{eq:weighted-hf-energy} has a unique global minimizing rank-two
+projector over all complex spinor Slater determinants. It has the form
+\begin{equation}
+ P_* =p_*\otimes I_2,\qquad \operatorname{rank}p_*=1.
+ \label{eq:closed-shell-projector}
+\end{equation}
+It therefore describes a closed-shell spin singlet. It retains every unitary
+one-particle spatial symmetry of the weighted one-body form whose
+two-particle lift preserves the interaction. Its spatial orbital can be
+chosen real. For the real positive multipliers used below, the physical
+HF state has zero spin polarization and zero orbital current.
+\end{lemma}
+
+\begin{proof}
+We give explicit constants, first controlling all possible global minimizers
+and then proving strict convexity in a single common coordinate chart.
+
+\paragraph{Weighted Coulomb bounds.}
+The ordinary three-dimensional Hardy inequality, applied componentwise and
+translated to any center $y$, gives
+\begin{equation}
+ \left\|\frac{u}{|\,\cdot-y\,|}\right\|_w
+ \leq H\|\nabla u\|_w,
+ \qquad H=2\sqrt{\frac{21}{19}}.
+ \label{eq:weighted-hardy}
+\end{equation}
+Indeed, the upper weight bound is used on the left and the lower weight bound
+on the gradient integral; no derivative of $w$ appears. By pointwise spinor
+Cauchy--Schwarz and then \eqref{eq:weighted-hardy},
+\begin{align}
+ |\mathcal D_w(a,b;c,d)|
+ &\leq H\|a\|_w\|b\|_w\|c\|_w\|\nabla d\|_w\\
+ &\leq K\|a\|_{Q_w}\|b\|_{Q_w}\|c\|_{Q_w}\|d\|_{Q_w},
+ \qquad K=2\sqrt{\frac{42}{19}}<3.
+ \label{eq:quartic-constant}
+\end{align}
+For the first inequality, integrate in $y$ at fixed $x$, applying
+Cauchy--Schwarz to $c$ and $d/|x-\cdot|$, and then integrate $|a||b|$ in $x$.
+The same absolute-value bound can put the gradient on any one of the four
+slots, by interchanging the two factors at a point and interchanging $x,y$.
+This observation also proves continuity of the Coulomb terms along sequences
+that converge strongly in $L^2(d\mu_w)$ and are bounded in $\mathcal Q$.
+
+For a two-column frame $U$, use the norm
+$\|U\|_{Q_w,\mathrm{HS}}^2=\sum_{j=1}^2\|u_j\|_{Q_w}^2$.
+Define the polarized frame expression
+\begin{equation}
+ \mathcal B_w(U,V,Z,L)=\frac12\sum_{i,j=1}^2
+ \left\{\mathcal D_w(u_i,v_i;z_j,l_j)
+       -\mathcal D_w(u_i,v_j;z_j,l_i)\right\}.
+\end{equation}
+Each of the two index sums is bounded by the product of the four frame norms,
+by finite-dimensional Cauchy--Schwarz. The prefactor $1/2$ cancels the factor
+from the two sums. Consequently
+\begin{equation}
+ |\mathcal B_w(U,V,Z,L)|
+ \leq3\|U\|_{Q_w,\mathrm{HS}}\|V\|_{Q_w,\mathrm{HS}}
+        \|Z\|_{Q_w,\mathrm{HS}}\|L\|_{Q_w,\mathrm{HS}},
+ \qquad W_w(U)=\mathcal B_w(U,U,U,U).
+ \label{eq:frame-quartic}
+\end{equation}
+Conjugate-linear slots cause no difficulty: this is a continuous multilinear
+map on the underlying real vector spaces.
+
+\paragraph{One-body gap and existence of minima.}
+The min--max principle and the scalar harmonic-oscillator eigenvalues
+$3/2,5/2$ imply
+\begin{equation}
+ e_w\leq\frac{63}{38}<2,
+ \qquad e_{1,w}\geq\frac{95}{42},
+ \qquad e_{1,w}-e_w\geq\frac{241}{399}>\frac12.
+ \label{eq:explicit-one-body-gap}
+\end{equation}
+Here $e_w,e_{1,w}$ are the first two scalar eigenvalues, counted with
+multiplicity. We use the weaker uniform constants
+\begin{equation}
+ e_w\leq2,\qquad g=\frac12.
+ \label{eq:simplified-gap}
+\end{equation}
+Compactness of the oscillator form embedding is preserved by the bounded
+weights. Thus $A_w$ has compact resolvent. The scalar ground state is simple
+by \eqref{eq:explicit-one-body-gap}, and may be chosen strictly positive by
+the positivity of the scalar elliptic problem. Its spin multiplicity is two.
+Let $P_w$ be the projector onto that two-dimensional ground space and let
+$\Phi_w$ be a fixed orthonormal frame for it.
+
+HF minima exist. A minimizing sequence of orthonormal spinor frames has
+uniformly bounded one-body forms because the Coulomb expectation is
+nonnegative. Rellich compactness on bounded sets, together with the harmonic
+moment bound for the tails, gives strong weighted $L^2$ convergence of a
+subsequence of each column. Orthonormality is preserved. The one-body forms
+are lower semicontinuous, and the Coulomb terms converge by
+\eqref{eq:weighted-hardy} and the slot-interchange observation following
+\eqref{eq:quartic-constant}. Hence the limit is a global minimum.
+
+\paragraph{All global minimizers lie in the same small chart.}
+Let $\phi_w$ be the normalized scalar ground orbital. The closed-shell trial
+state filling $P_w$ has interaction
+\begin{equation}
+ W_w(P_w)=\iint\frac{|\phi_w(x)|^2|\phi_w(y)|^2}{|x-y|}
+                   \,d\mu_w(x)d\mu_w(y)
+ \leq H\sqrt{2e_w}<5.
+ \label{eq:trial-M}
+\end{equation}
+We use $M=5$. If a projector $P$ has energy at most the global minimum plus
+$\delta\geq0$, positivity of the interaction gives
+\begin{equation}
+ L(P):=\operatorname{Tr}((A_w-e_w)P)\leq5\lambda+\delta,
+ \qquad
+ t(P):=\operatorname{Tr}((I-P_w)P)\leq\frac{L(P)}g.
+ \label{eq:localization-energy}
+\end{equation}
+All traces involving $A_w$ or its restrictions are form traces.
+
+If $t(P)<1$, the occupied space of $P$ is the graph of a unique complex-linear
+map $X:\operatorname{Ran}P_w\to\operatorname{Ran}(I-P_w)$.
+We identify $\operatorname{Ran}P_w$ with $\mathbb C^2$ through the frame
+$\Phi_w$ and use the same symbol $X$ for the resulting two-column map;
+in particular, $\Phi_w+X$ has a common source space.
+Put $B=(A_w-e_w)|_{\operatorname{Ran}(I-P_w)}\geq g$ and
+\begin{equation}
+ s^2=\|X\|_B^2=\operatorname{Tr}(X^*BX),\qquad
+ S=X^*X,\quad N=(I+S)^{-1},\quad C=X^*BX.
+\end{equation}
+For example, $C$ means $(B^{1/2}X)^*(B^{1/2}X)$, so no operator-domain
+assumption on $BX$ is required. The normalized graph frame is
+\begin{equation}
+ U_X=(\Phi_w+X)(I+X^*X)^{-1/2}.
+ \label{eq:normalized-graph-frame}
+\end{equation}
+The leakage and the one-body excess are respectively
+$\operatorname{Tr}(S(I+S)^{-1})$ and $\operatorname{Tr}(NC)$.
+Every eigenvalue of $S/(I+S)$ is at most $t(P)$, so $N\geq(1-t(P))I$ and
+\begin{equation}
+ \|X\|_B^2\leq\frac{L(P)}{1-t(P)}.
+ \label{eq:graph-radius-bound}
+\end{equation}
+In particular, for exact minimizers, \eqref{eq:explicit-lambda0} gives
+$t(P)\leq10\lambda<1/2$ and $\|X\|_B^2\leq10\lambda$.
+Every minimizer is therefore in the common ball
+\begin{equation}
+ \|X\|_B<r,\qquad r^2=\frac1{40}=\frac g{20}.
+ \label{eq:common-chart-ball}
+\end{equation}
+This is a convex ball in a real Hilbert space of complex-linear graph maps.
+
+\paragraph{Explicit free Hessian.}
+The one-body excess in graph coordinates is
+\begin{equation}
+ F_0(X)=\operatorname{Tr}((I+X^*X)^{-1}X^*BX)=\operatorname{Tr}(NC).
+\end{equation}
+For a real line $X+tY$, set $y=\|Y\|_B$. Differentiation gives
+\begin{align}
+ S'&=X^*Y+Y^*X,&S''&=2Y^*Y,\\
+ C'&=X^*BY+Y^*BX,&C''&=2Y^*BY,\\
+ N'&=-NS'N,&N''&=2NS'NS'N-NS''N.
+\end{align}
+The term $NS'NS'N$ is positive semidefinite: it is congruent to the square
+of $N^{1/2}S'N^{1/2}$. Thus its trace against $C\geq0$ is nonnegative.
+The remaining estimates are
+\begin{align}
+ \operatorname{Tr}(NC'')&\geq\frac{2y^2}{1+s^2/g},\\
+ |2\operatorname{Tr}(N'C')|&\leq\frac{8s^2y^2}{g},\\
+ \operatorname{Tr}(NS''NC)&\leq\frac{2s^2y^2}{g}.
+\end{align}
+For the mixed term use $\|S'\|\leq2sy/g$ and $\|C'\|_1\leq2sy$.
+For the last term use $\|S''\|\leq2y^2/g$ and
+$\operatorname{Tr}(N^2C)\leq\operatorname{Tr}C=s^2$. Hence
+\begin{equation}
+ D^2F_0(X)[Y,Y]\geq
+ \left(\frac{2}{1+s^2/g}-\frac{10s^2}{g}\right)y^2
+ \geq\frac{59}{42}y^2
+ \quad(s\leq r).
+ \label{eq:free-curvature-explicit}
+\end{equation}
+
+\paragraph{Explicit interaction Hessian.}
+On virtual columns the form norm satisfies
+\begin{equation}
+ \|u\|_{Q_w}^2
+ =\langle u,Bu\rangle+(e_w+1)\|u\|_w^2
+ \leq7\langle u,Bu\rangle.
+ \label{eq:virtual-Q-bound}
+\end{equation}
+Consequently
+\begin{equation}
+ \|\Phi_w\|_{Q_w,\mathrm{HS}}\leq\sqrt6,
+ \qquad \|\Phi_w+X\|_{Q_w,\mathrm{HS}}
+ \leq\sqrt6+\sqrt7r<3.
+\end{equation}
+Let $G(X)=(I+X^*X)^{-1/2}$. The matrix resolvent representation
+\begin{equation}
+ G(X)=\frac1\pi\int_0^\infty
+ t^{-1/2}\big((1+t)I+S\big)^{-1}\,dt
+\end{equation}
+and the integrals
+$\pi^{-1}\int_0^\infty t^{-1/2}(1+t)^{-2}dt=1/2$ and
+$\pi^{-1}\int_0^\infty t^{-1/2}(1+t)^{-3}dt=3/8$
+yield, along $X+tY$,
+\begin{equation}
+ \|G\|\leq1,\qquad
+ \|G'\|\leq\frac{sy}{g},\qquad
+ \|G''\|\leq\left(\frac1g+\frac{3s^2}{g^2}\right)y^2.
+ \label{eq:inverse-root-derivatives}
+\end{equation}
+These are Fr\'echet directional estimates for noncommuting complex matrices;
+the resolvent formula, not scalar differentiation of eigenvalues, justifies
+them.
+
+Using $U_X=(\Phi_w+X)G$ and \eqref{eq:virtual-Q-bound}, we obtain uniformly
+on the whole chart ball
+\begin{align}
+ \|U_X\|_{Q_w,\mathrm{HS}}&<3,\\
+ \left\|\frac d{dt}U_{X+tY}\bigg|_{t=0}\right\|_{Q_w,\mathrm{HS}}
+ &\leq\left(\sqrt7+\frac3{\sqrt{10}}\right)y<4y,\\
+ \left\|\frac {d^2}{dt^2}U_{X+tY}\bigg|_{t=0}\right\|_{Q_w,\mathrm{HS}}
+ &\leq\left(2\sqrt{\frac7{10}}+\frac{69}{10}\right)y^2<9y^2.
+ \label{eq:frame-second-bound}
+\end{align}
+The elementary strict numerical inequalities follow, for example, from
+$\sqrt7<8/3$, $1/\sqrt{10}<1/3$, and $\sqrt{7/10}<1$.
+The first estimate uses $\sqrt6<5/2$ and $\sqrt{7/40}<1/2$.
+
+Differentiate the real four-slot polynomial
+$W_w(U_X)=\mathcal B_w(U_X,U_X,U_X,U_X)$ twice.
+There are four terms with one $U''$ and twelve terms with two $U'$ slots.
+Equation \eqref{eq:frame-quartic} therefore gives the explicit bound
+\begin{align}
+ |D^2(W_w\circ U)(X)[Y,Y]|
+ &\leq3\left(4\cdot9\cdot3^3+12\cdot4^2\cdot3^2\right)y^2\\
+ &=8100y^2.
+ \label{eq:explicit-CW}
+\end{align}
+The estimate covers all real and imaginary spinor directions and has no
+dependence on $\nabla w$ or higher derivatives.
+
+\paragraph{Global uniqueness and symmetry.}
+Combining \eqref{eq:free-curvature-explicit}, \eqref{eq:explicit-CW}, and
+\eqref{eq:explicit-lambda0}, the total energy in graph coordinates satisfies
+\begin{equation}
+ D^2\mathcal E_{w,\lambda}(X)[Y,Y]
+ \geq\left(\frac{59}{42}-\frac{81}{200}\right)\|Y\|_B^2
+ =\frac{4199}{4200}\|Y\|_B^2
+ >\frac12\|Y\|_B^2.
+ \label{eq:total-curvature-explicit}
+\end{equation}
+Every global minimizer lies in the same convex chart ball by
+\eqref{eq:localization-energy}--\eqref{eq:common-chart-ball}.
+Strict convexity on that ball therefore rules out two distinct minimizing
+projectors. This argument does not select a local SCF branch or rely on an
+Aufbau assumption.
+
+For each constant spin rotation $S\in SU(2)$, conjugation by $I\otimes S$
+preserves the functional. Uniqueness implies that $P_*$ commutes with every
+such rotation. The commutant of the spin representation consists of
+operators of the form $p\otimes I_2$. Since $P_*$ is a rank-two projection,
+$p$ is a rank-one projection, proving \eqref{eq:closed-shell-projector}.
+Componentwise complex conjugation also preserves the real weighted
+functional and the full Slater class. Uniqueness therefore implies
+$p_*=\overline{p_*}$. A rank-one projection with this property has a real
+normalized representative $\phi_*$. After multiplication by the real
+$f_k$, the physical orbital is real as well, so its orbital current
+$2\operatorname{Im}(\overline{f_k\phi_*}\nabla(f_k\phi_*))$ vanishes.
+The spin density vanishes because both spin states occupy the same
+spatial orbital.
+
+The same uniqueness argument applies to every one-particle spatial
+unitary that preserves the one-body form and whose two-particle lift
+preserves the Coulomb interaction. Such a unitary preserves the Slater
+class. No assertion about arbitrary many-body spectral unitaries is
+needed or intended.
+\end{proof}
+
+\begin{lemma}[Quantitative stability of approximate HF minima]
+\label{lemma:hf-stability}
+Under the hypotheses of Lemma~\ref{lemma:global-hf}, suppose a rank-two
+projector $P$ satisfies
+\begin{equation}
+ \mathcal E_{w,\lambda}(P)
+ \leq E_{\mathrm{HF}}(w,\lambda)+\delta,
+ \qquad 0\leq\delta\leq\frac1{200}.
+\end{equation}
+Both $P$ and the unique minimizer $P_*$ lie in the chart
+\eqref{eq:common-chart-ball}, and their graph operators satisfy
+\begin{equation}
+ \|X-X_*\|_B\leq2\sqrt\delta.
+ \label{eq:approx-graph-stability}
+\end{equation}
+If $\nu_P$ denotes the physical, Lebesgue-measure density associated to a
+weighted orthonormal frame, namely
+\begin{equation}
+ \nu_P(x)=w(x)\sum_{j=1}^2|u_j(x)|^2,
+\end{equation}
+then
+\begin{equation}
+ \|\nu_P-\nu_{P_*}\|_{L^1(dx)}\leq32\sqrt2\,\sqrt\delta.
+ \label{eq:approx-density-stability}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use \eqref{eq:localization-energy} with the allowed energy excess. Then
+\begin{equation}
+ L(P)\leq\frac{21}{4000},\qquad
+ t(P)\leq\frac{21}{2000}<\frac12,
+\end{equation}
+and \eqref{eq:graph-radius-bound} implies
+\begin{equation}
+ \|X\|_B^2\leq2(5\lambda+\delta)
+ \leq\frac{21}{2000}<\frac1{40}=r^2.
+\end{equation}
+Thus every such approximate minimizer lies in the very same chart ball,
+not merely in a weak neighborhood of the minimizing density.
+The exact minimizer is an interior critical point. Integrating
+\eqref{eq:total-curvature-explicit} along the straight line from $X_*$ to
+$X$, and retaining only the weaker curvature bound $1/2$, gives
+\begin{equation}
+ \mathcal E_{w,\lambda}(X)-\mathcal E_{w,\lambda}(X_*)
+ \geq\frac14\|X-X_*\|_B^2.
+\end{equation}
+This proves \eqref{eq:approx-graph-stability}.
+
+The frame derivative estimate in \eqref{eq:frame-second-bound}, integrated
+along the same segment, yields
+\begin{equation}
+ \|U_X-U_{X_*}\|_{Q_w,\mathrm{HS}}
+ \leq4\|X-X_*\|_B.
+\end{equation}
+Choose the canonical determinant phases supplied by these graph frames.
+The elementary wedge-product estimate for normalized frames gives
+\begin{align}
+ \|u_1\wedge u_2-v_1\wedge v_2\|_{L^2(d\mu_w^{\otimes2})}
+ &\leq\|u_1-v_1\|_w+\|u_2-v_2\|_w\\
+ &\leq4\sqrt2\,\|X-X_*\|_B.
+\end{align}
+For normalized two-particle states, integration of the one-body marginal
+and Cauchy--Schwarz give the density bound
+$\|\nu_\Psi-\nu_\Phi\|_1\leq4\|\Psi-\Phi\|_2$.
+Combining it with the last display and
+\eqref{eq:approx-graph-stability} proves
+\eqref{eq:approx-density-stability}.
+\end{proof}
+
+\begin{remark}
+The statements apply with $w=f_k^2$ for the positive-multiplier construction
+as soon as \eqref{eq:weight-window} holds. Multiplication by $f_k$ is unitary
+from the weighted one-body Hilbert space to ordinary $L^2$, preserves the
+Slater class, and transfers uniqueness of the minimizing projector.
+Every actual physical one-particle spatial symmetry can then be applied
+directly to that unique physical projector. This does not require that
+the symmetry commute with the multiplier. Equivalently, it may be
+conjugated by the multiplier to the corresponding weighted symmetry.
+Large derivatives of $f_k$ affect physical kinetic energies but never enter
+the constants of the global uniqueness or stability lemmas.
+\end{remark}
