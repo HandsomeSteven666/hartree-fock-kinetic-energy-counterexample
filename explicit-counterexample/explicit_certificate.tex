@@ -1,0 +1,633 @@
+\documentclass[11pt,a4paper]{article}
+\pdfmapfile{+lm.map}
+\pdfmapfile{+cm.map}
+\pdfmapfile{+symbols.map}
+\usepackage[margin=22mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,longtable}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{fancyhdr}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,urlcolor=MidnightBlue,citecolor=MidnightBlue]{hyperref}
+\usepackage{enumitem}
+\setlist{itemsep=3pt,topsep=5pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Hartree--Fock kinetic energy: explicit certificate}
+\fancyhead[R]{\small 30 November 2026}
+\fancyfoot[C]{E\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\mathrm{HF}}
+\newcommand{\EE}{\mathrm E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\ip}[2]{\left\langle #1,#2\right\rangle}
+\newcommand{\br}[2]{\left[#1,#2\right]}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\RR}{\mathcal R}
+\numberwithin{equation}{section}
+
+\begin{document}
+\begin{center}
+{\color{MidnightBlue}\large PART I: FIXED-PARAMETER CERTIFICATE}\par
+\vspace{6pt}
+{\LARGE\bfseries An explicit local-potential counterexample to the Hartree--Fock kinetic-energy comparison}\par
+\vspace{8pt}
+{\large A Gaussian seed, exact rational arithmetic, and quantitative analytic bounds}\par
+\vspace{5pt}
+30 November 2026
+\end{center}
+
+\begin{abstract}
+We select and certify one fixed member of a previously specified countable
+counterexample family. The coupling, envelope, and oscillation parameters are
+\(\lambda=2^{-48}\), \(t=1\), and \(k=2^{512}\). After dilation, the repulsive
+electron interaction has its standard unit coefficient. The external potential
+is an explicitly written real-analytic confining function on \(\R^3\).
+The unique global Hartree--Fock minimizing projector has larger kinetic energy
+than the exact ground state. The positive seed is certified by finite rational
+Laguerre sums, rigorous infinite-dimensional tail bounds, and a uniform complex
+analytic remainder estimate. No unspecified sufficiently-small parameter or
+sufficiently-large frequency remains in the example.
+\end{abstract}
+
+\section{The fixed potential and the conclusion}
+
+For \(y=(y_1,y_2,y_3)\in\R^3\), define
+\begin{align}
+ g(y)&=1+2^{-256}\exp\!\left(-2^{95}|y|^2\right)
+                  \cos\!\left(2^{560}y_1\right),\label{eq:g}\\
+ v_*(y)&=2^{191}|y|^2+\frac{\Delta g(y)}{2g(y)}.\label{eq:v}
+\end{align}
+All constants in these formulas are fixed integers or rational powers of two.
+In particular, \(g\ge1-2^{-256}>0\).
+
+\begin{theorem}[Explicit counterexample]\label{thm:main}
+On the antisymmetric two-electron spin-space Hilbert space, let
+\[
+ H_*=-\frac12(\Delta_{y^{(1)}}+\Delta_{y^{(2)}})
+       +v_*(y^{(1)})+v_*(y^{(2)})
+       +\frac1{|y^{(1)}-y^{(2)}|}.
+\]
+Here the superscripts distinguish the two electron positions; \(y_1\) in
+\eqref{eq:g} denotes a Cartesian component. The exact ground state is unique
+up to phase. Minimization over all normalized Slater determinants of general
+complex spin orbitals has a unique occupied rank-two projector. This projector
+is a closed-shell spin singlet and retains every spatial symmetry of the
+Hamiltonian. For their ordinary Schr\"odinger kinetic-energy expectations,
+\[
+                    T_{\HH}-T_{\EE}>2^{498}>0.
+\]
+\end{theorem}
+
+\textbf{Scope.} This is a counterexample for arbitrary smooth confining local
+external potentials with the usual three-dimensional Coulomb repulsion.
+It is not a counterexample within the subclass of potentials produced by a
+finite collection of positive nuclei. The very large frequency is an intentional
+consequence of conservative error bounds. No laboratory realization or
+physically moderate length scale is asserted.
+
+\textbf{Verification status.} The finite inequalities are checked with exact
+integer and rational arithmetic. The analytic estimates are conventional
+mathematical proofs, independently recomputed during this construction.
+They have not been formalized in Lean or subjected to external peer review.
+Part II reproduces the supporting version-3 construction in full. Its historical
+statement that no tuple had yet been selected is superseded by Part I.
+
+The differential expression in \eqref{eq:v} can also be eliminated. Set
+\(a=2^{95}\), \(b=2^{560}\), and \(\varepsilon=2^{-256}\). Then
+\[
+\Delta g(y)=\varepsilon e^{-a|y|^2}
+\left[(4a^2|y|^2-6a-b^2)\cos(by_1)
+                +4ab\,y_1\sin(by_1)\right].
+\]
+Thus \(v_*\) is elementary. Its correction to the harmonic term is a Schwartz
+function, so it is real analytic, bounded below, and confining.
+
+\section{Reduction to one strictly positive Gaussian seed}
+
+Use the harmonic reference Hamiltonian
+\[
+ H_\lambda^0=\sum_{i=1}^2
+       \left(-\frac12\Delta_{x^{(i)}}+\frac12|x^{(i)}|^2\right)
+                  +\frac{\lambda}{|x^{(1)}-x^{(2)}|}.
+\]
+Let its exact and global HF densities integrate to two, and define
+\begin{equation}
+ A(\lambda)=\int_{\R^3}e^{-|x|^2}
+                \bigl(n_{\HH,\lambda}(x)-n_{\EE,\lambda}(x)\bigr)\dd x.
+ \label{eq:A}
+\end{equation}
+The new ingredient proved below is the fixed seed
+\begin{equation}
+                         A(2^{-48})>2^{-107}.\label{eq:seed}
+\end{equation}
+
+The full proof of the following quantitative amplification result is reproduced
+in Part II, Sections 2 and 4; its hypotheses and constants are stated here to
+make the dependency explicit.
+
+\begin{lemma}[Quantitative positive-multiplier amplification]\label{lem:amp}
+Suppose \(0<\lambda\le1/20000\),
+\(b\) is real Schwartz with \(\norm b_\infty\le1\) and
+\(\norm{\nabla b}_\infty\le2\), and
+\(A=\int b^2(n_{\HH,\lambda}-n_{\EE,\lambda})>0\).
+For an integer
+\[
+ k\ge\max\left\{10^{12},(16000/A)^4\right\},
+\]
+put \(f(x)=1+k^{-1/2}b(x)\cos(kx_1)\) and
+\(v_k(x)=|x|^2/2+\Delta f(x)/(2f(x))\).
+The exact and full global HF ground states for \(H_\lambda[v_k]\) obey
+\begin{equation}
+                 T_{\HH,k}-T_{\EE,k}\ge\frac{Ak}{8}>0.\label{eq:amp}
+\end{equation}
+The HF minimizing projector is unique, closed-shell, and symmetry preserving.
+\end{lemma}
+
+For clarity, the identity underlying this lemma is exact. For
+\(F(x^{(1)},x^{(2)})=f(x^{(1)})f(x^{(2)})\), integration by parts gives
+\begin{align*}
+\ip{Fu}{H_\lambda[v_k]Fu}
+ &=\frac12\sum_i\int F^2|\nabla_i u|^2
+    +\int F^2\left(\frac{|x^{(1)}|^2+|x^{(2)}|^2}{2}
+              +\frac{\lambda}{|x^{(1)}-x^{(2)}|}\right)|u|^2.
+\end{align*}
+Multiplication by \(F\), with normalization, is a bijection of the full Slater
+class. The uniform HF uniqueness and stability estimates do not involve
+derivatives of \(f\). The final estimate in Part II is
+\[
+\frac{T_{\HH,k}-T_{\EE,k}}{k}
+                      \ge\frac A4-2000k^{-1/4},
+\]
+which implies \eqref{eq:amp} at the stated threshold. These steps are why the
+certificate concerns the global HF minimum, rather than an assumed SCF branch.
+
+\section{A positive second-order coefficient}
+
+Let
+\[
+h=-\frac12\Delta+\frac12|x|^2,\quad e_0=\frac32,\quad
+\phi_0(x)=\pi^{-3/4}e^{-|x|^2/2},\quad \gamma=\sqrt{2/\pi}.
+\]
+In orthonormal center-of-mass and relative coordinates,
+\(X=(x^{(1)}+x^{(2)})/\sqrt2\) and
+\(r=(x^{(1)}-x^{(2)})/\sqrt2\), the exact spatial ground state separates.
+Its relative factor \(\chi_\lambda\) is the ground state of
+\(h+\lambda/(\sqrt2|r|)\). Integrating the center-of-mass Gaussian gives
+\begin{equation}
+ A(\lambda)=2\ip{\phi_\lambda}{e^{-|x|^2}\phi_\lambda}
+ -2(2/3)^{3/2}\ip{\chi_\lambda}{e^{-|r|^2/3}\chi_\lambda},\label{eq:separate}
+\end{equation}
+where \(\phi_\lambda\) is the normalized HF spatial orbital. At sufficiently
+weak positive coupling it is the full global HF orbital by Part II, Lemma 2.1.
+
+The zeroth-order terms agree. The first-order terms agree as well: the exact
+first-order state and the first-order HF product have the same single-excitation
+components, while a one-body operator has zero matrix element between the
+reference and the double-excitation component. Consequently
+\begin{equation}
+              A(\lambda)=a_2\lambda^2+R_3(\lambda).\label{eq:taylor}
+\end{equation}
+We shall prove \(a_2>1/1000\), with a fully specified finite calculation.
+
+\subsection{Perturbation formula and Laguerre representation}
+
+Let \(Q=1-|\phi_0\rangle\langle\phi_0|\), and
+\(\RR=Q(h-e_0)^{-1}Q\) on the radial subspace. For the relative exact problem
+set \(V=1/(\sqrt2|r|)\), \(p=-\RR V\phi_0\), and
+\(z=\RR B\phi_0\). The normalized second-order expectation of a bounded
+observable \(B\) has coefficient
+\begin{equation}
+ C=\ip p{(B-B_{00})p}-2\ip z{(V-\gamma)p},
+ \qquad B_{00}=\ip{\phi_0}{B\phi_0}.\label{eq:pert}
+\end{equation}
+For the HF orbital the same expression holds with
+\[
+ V-\gamma\quad\hbox{replaced by}\quad J_0+2K-\gamma,
+\]
+where \(J_0(r)=\operatorname{erf}(r)/r\) and
+\(Ku=\phi_0(|\cdot|^{-1}*(\phi_0u))\). The term \(2K\) is the response of
+the Hartree potential. It is included in the certificate.
+
+Write \(L_n=L_n^{(1/2)}\), with argument \(s=|x|^2\). Their exact recurrence is
+\[
+L_0=1,\quad L_1=\frac32-s,\qquad
+(n+1)L_{n+1}=(2n+\tfrac32-s)L_n-(n+\tfrac12)L_{n-1}.
+\]
+The radial oscillator energies are \(2n+3/2\). Direct integration gives
+\begin{align}
+p_\EE&=-\gamma\phi_0\sum_{n\ge1}\frac{L_n(s)}{2n(2n+1)},\\
+p_\HH&=-\gamma\phi_0\sum_{n\ge1}\frac{2^{-n}L_n(s)}{2n(2n+1)},\label{eq:p}\\
+\RR e^{-as}\phi_0
+  &=(1+a)^{-3/2}\phi_0\sum_{n\ge1}
+         \frac{[a/(1+a)]^nL_n(s)}{2n}.\label{eq:z}
+\end{align}
+For example, if \(c_n=(1/2)_n/n!\) and
+\(s_n=(3/2)_n/n!=(2n+1)c_n\), the normalized oscillator is
+\(u_n=\phi_0 L_n/\sqrt{s_n}\). The Coulomb and Hartree matrix elements are
+\[
+\ip{u_n}{V\phi_0}=\gamma\frac{c_n}{\sqrt{s_n}},\qquad
+\ip{u_n}{J_0\phi_0}=2^{-n}\gamma\frac{c_n}{\sqrt{s_n}},
+\]
+which give \eqref{eq:p} after division by the spectral gap \(2n\).
+
+\subsection{The exact finite rational certificate}
+
+Use these five finite polynomials:
+\begin{align*}
+P_\EE&=\sum_{n=1}^{128}\frac{L_n}{2n(2n+1)},&
+Q_\EE&=\sum_{n=1}^{32}\frac{L_n}{2n4^n},\\
+P_\HH&=\sum_{n=1}^{20}\frac{L_n}{2n(2n+1)2^n},&
+Q_\HH&=\sum_{n=1}^{32}\frac{L_n}{2n2^n},\\
+S_\HH&=\sum_{n=1}^{20}\frac{L_{n-1}}{2n^2(2n+1)2^n}.&&
+\end{align*}
+For a polynomial \(p(s)=\sum p_js^j\), define rational linear functionals
+\[
+\mathcal M_\beta(p)=\sum_j p_j(3/2)_j\beta^{-j},\quad
+\mathcal C(p)=\sum_jp_jj!,\quad
+\mathcal J(p)=\sum_jp_jj!\sum_{\ell=0}^j\frac{(1/2)_\ell}{\ell!2^\ell}.
+\]
+Set
+\begin{align}
+B_\EE={}&\mathcal M_{4/3}(P_\EE^2)-\mathcal M_1(P_\EE^2)
+ +2\{\mathcal C(P_\EE Q_\EE)-\mathcal M_1(P_\EE Q_\EE)\},\\
+B_\HH={}&\mathcal M_2(P_\HH^2)-\mathcal M_1(P_\HH^2)
+ +2\{\mathcal J(P_\HH Q_\HH)-\mathcal M_1(P_\HH Q_\HH)\}
+ +\mathcal M_2(Q_\HH S_\HH).\label{eq:BH}
+\end{align}
+The truncated coefficient is exactly
+\begin{equation}
+                   a_{2,\mathrm{fin}}=\frac{\sqrt2}{\pi}(B_\HH-B_\EE).
+                   \label{eq:finite}
+\end{equation}
+In particular \(B_\HH,B_\EE\) are rational numbers, not numerical integrals.
+
+The functional \(\mathcal J\) follows from
+\[
+\int_0^\infty s^j e^{-s}\operatorname{erf}(\sqrt s)\dd s
+ =\frac{j!}{\sqrt2}\sum_{\ell=0}^j\frac{(1/2)_\ell}{\ell!2^\ell}.
+\]
+The response term in \eqref{eq:BH} follows from the exact Poisson identity
+\[
+|\cdot|^{-1}*[\phi_0^2L_n(|\cdot|^2)]
+=\frac{e^{-|x|^2}L_{n-1}(|x|^2)}{n\sqrt\pi},\qquad n\ge1.
+\]
+The normalization factors in \eqref{eq:separate} yield the common factor
+\(\sqrt2/\pi\) in \eqref{eq:finite}.
+
+The supplied Python program constructs these polynomials with exact rational
+arithmetic, using \texttt{fractions.Fraction}. Its decisive finite check is
+\begin{equation}
+             \frac{49}{110}(B_\HH-B_\EE)>\frac7{5000}.\label{eq:rational}
+\end{equation}
+As \(\sqrt2>7/5\) and \(\pi<22/7\), it follows that
+\(a_{2,\mathrm{fin}}>7/5000\). For orientation only, the computed values are
+\[
+B_\HH\approx0.012600594916531625,\quad
+B_\EE\approx0.009365760938380882,\quad
+a_{2,\mathrm{fin}}\approx0.0014561869052942566.
+\]
+These decimal displays are not used in the sign proof.
+
+\section{Infinite-dimensional truncation bounds}
+
+\subsection{Exact relative-state tail}
+
+In the normalized radial oscillator basis, the coefficients of \(p_\EE\) satisfy
+\[
+ |p_{\EE,n}|^2=\frac{c_n}{2\pi n^2(2n+1)},\qquad
+ c_n=\frac{\binom{2n}{n}}{4^n}\le\frac1{\sqrt{\pi n}}.
+\]
+The last inequality is the elementary Wallis bound. Therefore the omitted
+tail after \(N\) terms obeys
+\begin{equation}
+ \delta_N^2\le\frac1{10\pi^{3/2}}N^{-5/2},\qquad
+ \delta_N<\frac{139}{1000}N^{-5/4}.\label{eq:tailp}
+\end{equation}
+For \(N=128\), \(417^4<128^5\) implies \(\delta_N<1/3000\).
+Also \(\norm{p_\EE}<1/5<0.22\). One direct proof is
+\[
+\norm{p_\EE}^2
+<\frac16\left(\frac16+\frac1{16}\right)
+=\frac{11}{288}<\frac1{25},
+\]
+using \(c_n\le1/2\) for \(n\ge2\) and
+\(\sum_{n\ge2}n^{-3}\le1/4\).
+
+For \(O=e^{-|r|^2/3}\), the coefficients of \(z_\EE=\RR O\phi_0\) are
+\[
+ z_{\EE,n}=(3/4)^{3/2}\frac{4^{-n}}{2n}\sqrt{s_n}
+            <0.325\,\frac{3^{-n}}n.
+\]
+Thus \(\sum z_{\EE,n}<0.132\). For example, the first four terms and a
+geometric bound for the remainder prove \(\log(3/2)<0.406\), which suffices.
+
+For every radial oscillator state there is an exact identity
+\begin{equation}
+                     \norm{Vu_n}^2=1.\label{eq:Vnorm}
+\end{equation}
+Indeed, Laguerre orthogonality and
+\(L_n^{(\alpha)}=\sum_{j=0}^nL_j^{(\alpha-1)}\) give
+\[
+\int_0^\infty s^{-1/2}e^{-s}[L_n^{(1/2)}(s)]^2\dd s
+                     =\frac{2\Gamma(n+3/2)}{n!}.
+\]
+This proves \eqref{eq:Vnorm} under the stated normalization. Since \(V\ge0\),
+\(\norm{(V-\gamma)u_n}^2\le1+2/\pi<(1.3)^2\). It follows that
+\[
+\norm{(V-\gamma)z_\EE}<0.18,
+\quad
+\norm{(V-\gamma)(z_\EE-z_{\EE,M})}
+             <0.64\,\frac{3^{-M-1}}{M+1}.
+\]
+The coefficient series converges in the graph norm of \(V\), so these operator
+estimates apply to the infinite vector itself.
+
+Subtracting the two versions of \eqref{eq:pert}, using \(\norm{O-O_{00}}\le1\),
+and including the center-of-mass factor \(2(2/3)^{3/2}<11/10\), yields
+\begin{align}
+\operatorname{err}_\EE
+ &<\frac{11}{10}\left(\frac45\delta_N+\delta_N^2
+                   +\frac{141}{500}\frac{3^{-M-1}}{M+1}\right)\nonumber\\
+ &<\frac{11}{10}\left(\frac4{15000}+\frac1{9000000}
+                   +\frac{141}{500\cdot3^{33}\cdot33}\right)
+ <\frac3{10000},\label{eq:errE}
+\end{align}
+at \(N=128,M=32\). The final comparison is rational arithmetic and is included
+in the verifier.
+
+\subsection{Hartree--Fock tail}
+
+The coefficient relation \(p_{\HH,n}=2^{-n}p_{\EE,n}\) gives
+\[
+\norm{p_\HH}<\frac15,\qquad
+\delta_p<\frac1{5\cdot2^{21}}
+\]
+after 20 terms. Since \(s_n\le n+1\) and \(\sqrt{n+1}\le n\) for \(n\ge2\),
+the coefficients of \(z_\HH=\RR e^{-|x|^2}\phi_0\) beyond 32 terms satisfy
+\[
+ |z_{\HH,n}|\le2^{-5/2}2^{-n},\qquad
+ \delta_z^2\le\frac{2^{-69}}3<2^{-70}.
+\]
+Also \(\norm{z_\HH}\le1/2\), by the radial gap two and \(\norm B\le1\).
+The Schur test for \(K\), with positive Schur weight \(\phi_0\), gives
+\[
+\norm K\le\norm{J_0}_\infty,\quad
+\norm{J_0}_\infty=\frac2{\sqrt\pi}<\frac76,\quad
+\gamma<\frac56,
+\]
+hence \(\norm{J_0+2K-\gamma}<13/3<9/2\). Including the physical density
+factor of two, the HF coefficient error is bounded by
+\begin{equation}
+\operatorname{err}_\HH
+\le2\left[\frac25\delta_p+\delta_p^2
+             +9\left(\frac12\delta_p+\frac15\delta_z\right)\right]
+<\frac1{10^6}.\label{eq:errH}
+\end{equation}
+Substitution of the rational bounds above verifies the last comparison exactly.
+
+Combining \eqref{eq:rational}, \eqref{eq:errE}, and \eqref{eq:errH} proves
+\begin{equation}
+ a_2>\frac7{5000}-\frac3{10000}-\frac1{10^6}
+       =\frac{1099}{10^6}>\frac1{1000}.\label{eq:a2positive}
+\end{equation}
+The infinite-dimensional sign thus follows with an explicit margin.
+
+\section{A finite-coupling analytic remainder}
+
+We establish, independently of the coefficient computation,
+\begin{equation}
+ |R_3(\lambda)|\le12\,2^{30}|\lambda|^3,
+                         \qquad |\lambda|\le2^{-11}.\label{eq:remainder}
+\end{equation}
+Only the much smaller positive coupling \(2^{-48}\) will be used physically.
+
+\subsection{Exact branch}
+
+In scalar \(L^2(\R^6)\), put \(H_0=h_1+h_2\) and
+\(W=|x^{(1)}-x^{(2)}|^{-1}\). Relative-coordinate Hardy gives
+\(\norm{W\psi}^2\le4\ip\psi{H_0\psi}\). On \(|z-3|=1/2\),
+\[
+\norm{(H_0-z)^{-1}}\le2,\qquad
+\norm{W(H_0-z)^{-1}}
+\le2\sup_{s\in\{3,4,\ldots\}}\frac{\sqrt s}{|s-z|}\le8.
+\]
+For \(|\lambda|\le1/1000\), the resolvent Neumann series and the contour
+integral for the rank-one Riesz projection give
+\[
+\norm{P_\lambda-P_0}\le\frac{8|\lambda|}{1-8|\lambda|}
+                         \le\frac1{124}<\frac1{100}.
+\]
+Let \(\psi_\lambda=P_\lambda\psi_0\), and use the complex bilinear pairing
+\(\br uv=\int uv\) for the analytic continuation. For a real multiplication
+operator \(B\), \(\norm B\le1\), define
+\[
+E_B(\lambda)=\frac{\br{\psi_\lambda}{(B_1+B_2)\psi_\lambda}}
+                        {\br{\psi_\lambda}{\psi_\lambda}}.
+\]
+With \(d=1/100\), the denominator differs from one by at most \(2d+d^2\), so
+\[
+             |E_B(\lambda)|\le\frac{2(1+d)^2}{1-2d-d^2}<3.
+\]
+For real positive \(\lambda\) in the required range, positivity of the scalar
+ground state identifies this with the exact singlet expectation.
+
+\subsection{Holomorphic Hartree branch with explicit constants}
+
+Complexify \(\Q=D((h+1)^{1/2})\), with its usual Hermitian norm, and let
+\(Q_0\) project away from \(\phi_0\). Set
+\(L=(h-e_0)|_{\operatorname{Ran}Q_0}\). In intermediate normalization write
+\[
+u=\phi_0+\eta,\quad\eta\perp\phi_0,\quad
+\norm\eta_\Q\le1/10,\quad S=\br uu.
+\]
+Then \(\norm u_\Q<17/10\), \(|S-1|\le1/100\), and
+\(\norm{DS}\le1/5\). Define
+\[
+\mathcal C(u)=(|\cdot|^{-1}*u^2)u,\qquad G(\eta)=\mathcal C(u)/S.
+\]
+Translated Hardy gives the four-slot Coulomb estimate with constant three in
+the \(\Q\) norms. Thus
+\[
+\norm{\mathcal C(u)}_{\Q^*}\le3\norm u_\Q^3,\qquad
+\norm{D\mathcal C(u)}_{\Q\to\Q^*}\le9\norm u_\Q^2,
+\]
+and direct substitution gives
+\[
+             \norm G_{\Q^*}<15,\qquad \norm{DG}<31.
+\]
+Put \(e(\eta)=\lambda\br{\phi_0}{G(\eta)}\). Then
+\(|e|\le24|\lambda|\) and \(\norm{De}\le50|\lambda|\).
+For \(|e|\le1/4\), the harmonic spectrum gives
+\[
+\norm{(L-e)^{-1}}_{\Q^*\to\Q}<5,\qquad
+\norm{\partial_e(L-e)^{-1}}_{\Q^*\to\Q}<7.
+\]
+The map
+\[
+\mathcal F_\lambda(\eta)=-\lambda(L-e(\eta))^{-1}Q_0G(\eta)
+\]
+therefore obeys
+\[
+\norm{\mathcal F_\lambda(\eta)}_\Q\le75|\lambda|,\qquad
+\norm{D\mathcal F_\lambda}\le155|\lambda|+5250|\lambda|^2.
+\]
+At \(|\lambda|\le1/1000\), these are at most \(3/40<1/10\) and
+\(641/4000<1/2\), respectively. Also \(|e|\le3/125<1/4\).
+The map is a contraction of the closed ball. Uniformly convergent holomorphic
+Picard iterates give its unique holomorphic fixed point. Its normalized orbital
+satisfies the Hartree equation.
+
+For real \(0\le\lambda\le1/20000\), identification with the full global HF
+minimum is quantitative. Write its real normalized orbital as
+\(a\phi_0+w\), \(w\perp\phi_0\), \(a>0\). The energy leakage estimate from
+Part II, Section 2, gives
+\[
+2\ip w{Lw}\le5\lambda,\quad
+\norm w^2\le\frac52\lambda,\quad
+\norm w_\Q^2\le\frac{35}{4}\lambda.
+\]
+Hence
+\[
+\norm{w/a}_\Q^2\le
+\frac{(35/4)\lambda}{1-(5/2)\lambda}<9\lambda<1/100.
+\]
+It belongs to the contraction ball and solves the same equation, so it is
+exactly the constructed branch. No assumption about numerical SCF convergence
+is used. The analytic observable
+\[
+                       H_B(\lambda)=\frac{2\br u{Bu}}S
+\]
+satisfies \(|H_B|\le2(101/99)<3\).
+
+\subsection{Cauchy's estimate and the chosen coupling}
+
+The difference \(A=H_B-E_B\), with \(B=e^{-|x|^2}\), is holomorphic on
+\(|\lambda|<1/1000\) and satisfies \(|A|<6\). Choose the circle
+\(\rho=2^{-10}<1/1000\). The cancellation of the constant and linear terms
+and Cauchy's coefficient estimate yield
+\[
+|R_3(\lambda)|\le
+6\frac{(|\lambda|/\rho)^3}{1-|\lambda|/\rho}
+\le12\,2^{30}|\lambda|^3
+\]
+for \(|\lambda|\le\rho/2\), proving \eqref{eq:remainder}.
+
+At the fixed \(\lambda=2^{-48}\), \eqref{eq:a2positive} now gives
+\begin{align*}
+A(\lambda)
+&>\lambda^2\left(\frac1{1000}-12\,2^{-18}\right)
+=\lambda^2\frac{7817}{8192000}
+>2^{-11}\lambda^2=2^{-107}.
+\end{align*}
+This proves \eqref{eq:seed}, including the finite higher-order remainder.
+
+\section{Frequency, unit coupling, and completion}
+
+Take \(b(x)=e^{-|x|^2/2}\) and \(k=2^{512}\). The envelope obeys all the
+conditions of Lemma~\ref{lem:amp}. The coupling is below \(1/20000\), and
+\[
+ k^{1/4}A>2^{128}2^{-107}=2^{21}>16000,\qquad k>10^{12}.
+\]
+Thus \(T_{\HH,k}-T_{\EE,k}\ge Ak/8\) in the weak-coupling coordinates.
+Under \(y=\lambda x\), multiplying energies by \(\lambda^{-2}\) changes
+\(\lambda/|x^{(1)}-x^{(2)}|\) into the standard interaction
+\(1/|y^{(1)}-y^{(2)}|\). The external potential becomes
+\[
+\widetilde v(y)=\frac{|y|^2}{2\lambda^4}
+                 +\frac{\Delta_y f(y/\lambda)}{2f(y/\lambda)}.
+\]
+Substitution of \(\lambda=2^{-48}\) and \(k=2^{512}\) gives exactly
+\eqref{eq:g}--\eqref{eq:v}, and
+\[
+T_{\HH}-T_{\EE}\ge\frac{Ak}{8\lambda^2}
+>\frac{2^{-107}2^{512}}{8\cdot2^{-96}}=2^{498}.
+\]
+This proves Theorem~\ref{thm:main}. In the indexing of Part II, the tuple is
+\[
+                       (j,m,\sigma,k)=(32,0,0,2^{512}).
+\]
+There is no use of the nonconstructive weak-coupling sign selection in Part II,
+Section 3: Sections 3--5 of this certificate replace it by a fixed seed.
+
+\section{Reproduction and the scope of the certificate}
+
+Run the supplied script with Python 3; only the standard library is needed:
+\begin{quote}\ttfamily\small
+python3 verify\_hf\_explicit\_counterexample.py --json certificate.json
+\end{quote}
+It computes the rational finite sums anew, checks the two tail estimates,
+checks the analytic-bound constants and the fixed seed, and verifies the
+frequency threshold and final scaling exponent. Twenty-four exact arithmetic
+checks pass. The JSON output retains the exact fractions, not only decimals.
+
+The script does not claim that a finite matrix is the continuum problem. The
+continuum conclusion uses the explicitly proved spectral tails, holomorphic
+remainder, full-HF uniqueness, and multiplier lemma. Nor does it numerically
+resolve oscillations of frequency \(2^{560}\); the analytic amplification
+estimate handles that scale. The absolute gap is very large because the final
+unit-coupling dilation and frequency are very large. It is a conservative
+strict lower bound, not the numerically measured value of either kinetic energy.
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Quantity & Fixed choice / certified bound & Role\\
+\midrule
+\(\lambda\) & \(2^{-48}\) & Weak-coupling seed\\
+\(b(x)\) & \(e^{-|x|^2/2}\) & Fixed envelope\\
+\(a_2\) & \(>1099/10^6\) & Infinite-dimensional coefficient\\
+\(\rho\) & \(2^{-10}\) & Cauchy radius\\
+\(A(\lambda)\) & \(>2^{-107}\) & Strict positive seed\\
+\(k\) & \(2^{512}\) & Fixed finite frequency\\
+\(T_{\HH}-T_{\EE}\) & \(>2^{498}\) & Unit-coupling conclusion\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{References and supporting proof}
+
+[1] S. Crisostomo, M. Levy, and K. Burke,
+\emph{Can the Hartree--Fock kinetic energy exceed the exact kinetic energy?},
+Journal of Chemical Physics \textbf{157}, 154106 (2022),
+\href{https://doi.org/10.1063/5.0105684}{doi:10.1063/5.0105684};
+\href{https://arxiv.org/abs/2206.11372}{arXiv:2206.11372}.
+
+[2] \emph{A symmetry-preserving counterexample construction for the
+Hartree--Fock kinetic-energy comparison}, research proof manuscript,
+30 November 2026, version 3. Reproduced as Part II of this PDF to supply the
+full global-HF and multiplier proofs used here. One harmless cross-reference
+correction: its equation (2.49) should refer to the frame derivative in (2.37),
+rather than (2.38).
+
+\clearpage
+\thispagestyle{empty}
+\vspace*{40mm}
+\begin{center}
+{\color{MidnightBlue}\Large PART II}\par
+\vspace{8mm}
+{\LARGE\bfseries Supporting global-HF and multiplier proof}\par
+\vspace{10mm}
+{\large Reproduction of the version-3 construction}\par
+\vspace{5mm}
+30 November 2026
+\end{center}
+\vspace{15mm}
+The following pages reproduce the earlier construction without editing its
+historical status statements. Its Sections 2 and 4 prove the global uniqueness,
+stability, and quantitative positive-multiplier estimates invoked in Part I.
+
+Part I supplies the previously missing fixed parameter tuple and supersedes
+the older statement that a particular tuple had not yet been selected.
+The earlier nonconstructive seed-selection argument is not needed for the
+fixed example.
+
+\end{document}
