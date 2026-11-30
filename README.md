@@ -10,6 +10,7 @@ Analytical results for two electrons in the continuum with standard electron–e
 | [Fixed explicit confining potential](explicit-counterexample/) | Analytic fixed-parameter example preserving the Hamiltonian's symmetries, with rational certificate. |
 | [Rotationally invariant confining potential](supplements/spherical-fixed-potential.md) | Radial analytic example at the same certified parameters, with full rotational symmetry. |
 | [He/H and Li/He finite-basis results](physical-candidates/) | Numerical leads only. Neither continuum kinetic errors nor global HF minimality are certified at the tabulated geometries. |
+| [Criteria for certifying a named geometry](supplements/continuum-certification.md) | Sufficient continuum energy and residual tests; not yet evaluated for the named candidates. |
 
 The pure-nuclear and confining examples use clamped nuclei or an imposed external potential as specified, without a claim of equilibrium, experiment or peer review. For scope, see the original [Crisostomo–Levy–Burke paper](https://dft.uci.edu/pubs/CLB22.pdf).
 
