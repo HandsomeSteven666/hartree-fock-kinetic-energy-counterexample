@@ -1,5 +1,7 @@
 # Hartree–Fock kinetic-energy counterexamples
 
+[Citable preprint on Zenodo (DOI: 10.5281/zenodo.24720823)](https://doi.org/10.5281/zenodo.24720823)
+
 ## Preprint
 
 **Xiuzhi Yang**, *Hartree–Fock Kinetic Energy Can Exceed the Exact Value for Three Clamped Coulomb Nuclei* (December 2026).
