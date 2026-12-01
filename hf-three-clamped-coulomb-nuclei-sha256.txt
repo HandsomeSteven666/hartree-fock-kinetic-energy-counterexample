@@ -1,0 +1,3 @@
+14ea913632e75ada71955c1a734b1365557d916393552de055ddbd455d550a6c  hf-three-clamped-coulomb-nuclei-source.zip
+d08f22e78105195c6a732f7c4f3116a2be614ae6c945962d6be82146a2f9eeac  hf-three-clamped-coulomb-nuclei-support.zip
+a4918222a52d3241e0415a42095f31999ed62fe8814cff2305368056d6398be2  hf-three-clamped-coulomb-nuclei.pdf

@@ -1,5 +1,15 @@
 # Hartree–Fock kinetic-energy counterexamples
 
+## Preprint
+
+**Xiuzhi Yang**, *Hartree–Fock Kinetic Energy Can Exceed the Exact Value for Three Clamped Coulomb Nuclei* (December 2026).
+
+[PDF](hf-three-clamped-coulomb-nuclei.pdf) · [LaTeX source](hf-three-clamped-coulomb-nuclei-source.zip) · [Companion materials](hf-three-clamped-coulomb-nuclei-support.zip)
+
+The preprint gives a continuum existence theorem for three positive integer point charges and a symmetry-preserving global Hartree–Fock minimum. It does not certify a numerical geometry. ChatGPT assisted with the derivations; the manuscript has not been peer reviewed.
+
+## Results and scope
+
 Analytical results for two electrons in the continuum with standard electron–electron Coulomb repulsion.
 
 | Result | Status and scope |
